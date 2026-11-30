@@ -6,7 +6,7 @@
   "repositories": {
     "API": {
       "full_name": "Wealthtechinnovations/api_opcv",
-      "head": "f416a4b03cdb7c900c74936909a6c9886e5c0852"
+      "head": "79f563d4b339f6b3a51198eebd26236790c9e106"
     },
     "FRONTEND": {
       "full_name": "Wealthtechinnovations/front_end_opcvm",
