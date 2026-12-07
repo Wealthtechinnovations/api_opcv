@@ -4,7 +4,7 @@
 > `scripts/diag/ondemand/`. **Lecture seule** : ces scripts n executent que des SELECT.
 > Ne pas modifier a la main.
 
-Derniere execution : **2026-12-06 15:40 UTC**
+Derniere execution : **2026-12-07 19:05 UTC**
 
 ```
 ########## INTERPRETEUR DES DIAGNOSTICS ##########
@@ -14,7 +14,7 @@ node retenu : /root/.nvm/versions/node/v18.20.8/bin/node (v18.20.8)
 
 ########## scripts/diag/ondemand/diag_1141_hors_perimetre_naira.js ##########
 === POURQUOI 1141 ECHAPPE-T-IL AU CORRECTIF NAIRA ? ===
-Mesure le 2026-12-06 15:27:49 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:53:57 UTC — LECTURE SEULE
 
 ## LA SOURCE
   /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/sec_ng_replay.csv
@@ -75,7 +75,7 @@ Mesure le 2026-12-06 15:27:49 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_1141_rapport_naira_calcul.js ##########
 === LE RAPPORT DU CORRECTIF, CALCULE DATE PAR DATE ===
-Mesure le 2026-12-06 15:27:54 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:54:03 UTC — LECTURE SEULE
 
 Source : 41626 lignes | colonne vl_price_ngn : presente
 
@@ -132,7 +132,7 @@ Source : 41626 lignes | colonne vl_price_ngn : presente
 
 ########## scripts/diag/ondemand/diag_backlog_confronte.js ##########
 === LE BACKLOG DU 2026-08-12, CONFRONTE A LA PRODUCTION ===
-Mesure le 2026-12-06 15:27:58 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:54:07 UTC — LECTURE SEULE
 Verdict par les chiffres du jour, pas par la prose d aout.
 
 ## P1-02 — fonds 2825, YTD 239,20 % sur historique troue
@@ -154,19 +154,19 @@ Verdict par les chiffres du jour, pas par la prose d aout.
 ## P2-04 — performances orphelines (date sans VL correspondante)
 
   ✘ TOUJOURS VRAI  P2-04
-     performences     62761 ligne(s) orpheline(s)  (date = `date`)
+     performences     62802 ligne(s) orpheline(s)  (date = `date`)
      EUR                258 ligne(s) orpheline(s)  (date = `date`)
      USD                418 ligne(s) orpheline(s)  (date = `date`)
-     → 63437 ligne(s) de performance portent une date sans VL. Chacune peut
+     → 63478 ligne(s) de performance portent une date sans VL. Chacune peut
        alimenter un classement avec une valeur qui ne repose sur rien.
 
 ## P2-01 — CEMAC : 34 fonds sans VL depuis 2024-12-12, 0 % indRef
 
   !! AGGRAVE      P2-01
      34 fonds CEMAC (34 actifs) | 2134 VL | derniere 2024-12-12
-     age de la derniere VL : 725 jours
+     age de la derniere VL : 726 jours
      couverture indRef : 0.0 % (0/2134)
-     → TOUJOURS VRAI, et le retard s est creuse : 725 j contre 243 j au 2026-08-12.
+     → TOUJOURS VRAI, et le retard s est creuse : 726 j contre 243 j au 2026-08-12.
 
 ## P1-03 — /api/listeopcvm : colonnes DB manquantes
      fond_investissements porte 86 colonnes.
@@ -176,7 +176,7 @@ Verdict par les chiffres du jour, pas par la prose d aout.
 
 ## LA PREMISSE DE LA SECTION 4 DU BACKLOG
      Le backlog affirme : « le vrai blocage de D2/D3/D5 est l acces MCP/DB ».
-     Ce script vient de lire 1067288 lignes de valorisations sur la base de
+     Ce script vient de lire 1067318 lignes de valorisations sur la base de
      PRODUCTION. L acces en lecture existe, par le canal a la demande.
      → PREMISSE PERIMEE. D2 (CEMAC), D3 (fonds dormants) et D5 (build) ne
        sont plus bloques par l acces. Corriger cette ligne du backlog, et
@@ -186,15 +186,15 @@ Verdict par les chiffres du jour, pas par la prose d aout.
 
 ########## scripts/diag/ondemand/diag_benchmark_fraicheur.js ##########
 === FRAICHEUR DU BENCHMARK ET VITALITE DE LA SOURCE NIGERIANE ===
-Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:54:09 UTC — LECTURE SEULE
 
 ## A. Derniere VL vs derniere VL portant un benchmark
 
   pays       derniere VL   dernier benchmark   retard du benchmark
   ---------- ------------  -----------------   -------------------
   CEMAC      2024-12-12    ?                   JAMAIS AUCUN
-  MAROC      2026-12-03    2026-12-02          1 j
-  NIGERIA    2026-11-13    2026-11-13          0 j
+  MAROC      2026-12-03    2026-12-03          0 j
+  NIGERIA    2026-11-20    2026-11-20          0 j
   TUNISIE    2026-12-04    2026-12-04          0 j
   UEMOA      2026-12-04    2026-12-04          0 j
 
@@ -203,7 +203,7 @@ Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
   pays       fonds avec benchmark   dont indice FIGE   dont indice qui varie
   ---------- --------------------   ----------------   ---------------------
   MAROC      637                  0                  637
-  NIGERIA    31                   0                  30
+  NIGERIA    31                   0                  31
   TUNISIE    126                  0                  126
   UEMOA      80                   0                  76
 
@@ -216,27 +216,27 @@ Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
   Rattachement reel des VL a un indice :
     libelle porte par la VL              VL        derniere VL
     -----------------------------------  --------  -----------
-    MASI                                 570722    2026-12-02
+    MASI                                 571056    2026-12-03
     Tunindex                             316377    2026-12-04
-    (aucun)                              73758     2026-12-04
+    (aucun)                              73403     2026-11-20
     NSE All Share                        54235     2026-11-13
-    BRVM Composite                       45952     2026-12-02
+    BRVM Composite                       46003     2026-12-04
     Sovereign_bond_index                 6243      2018-02-20
     BRVM Composite (BRVMCI)              1         2023-02-27
 
   indice                          derniere date     valeur          age     lignes/30j   total
   ------------------------------  --------------    ------------    -----   ----------   -----
-  MASI                            2026-12-04        16735.88        3 j     19           6978
-  BRVM Composite                  2026-12-04        488.53          3 j     21           6994
-  NSE All Share                   2026-12-03        236413.96       4 j     20           7019
-  Tunindex                        2026-11-06        18721.56        31 j    1            6996
-  MONIA                           2026-05-14        2.20            207 j   0            1000
-  masi_all_shares                 2024-10-28        14211.68        770 j   0            5689
-  Indice_monetaire_maroc          2024-10-25        2.70            773 j   0            231
-  Sovereign_bond_index            2024-10-25        170.66          773 j   0            243
-  S&P Tunisia Sovereign Bond Ind  2024-03-01        161.79          1011 j   0            2556
-  S&P Morocco Sovereign Bond Ind  2023-11-17        157.06          1116 j   0            2609
-  INDICE MONETAIRE MAROC          2023-11-17        2.90            1116 j   0            971
+  MASI                            2026-12-07        16647.14        1 j     20           6979
+  BRVM Composite                  2026-12-07        485.85          1 j     21           6995
+  NSE All Share                   2026-12-04        240788.73       4 j     20           7020
+  Tunindex                        2026-11-06        18721.56        32 j    0            6996
+  MONIA                           2026-05-14        2.20            208 j   0            1000
+  masi_all_shares                 2024-10-28        14211.68        771 j   0            5689
+  Indice_monetaire_maroc          2024-10-25        2.70            774 j   0            231
+  Sovereign_bond_index            2024-10-25        170.66          774 j   0            243
+  S&P Tunisia Sovereign Bond Ind  2024-03-01        161.79          1012 j   0            2556
+  INDICE MONETAIRE MAROC          2023-11-17        2.90            1117 j   0            971
+  S&P Morocco Sovereign Bond Ind  2023-11-17        157.06          1117 j   0            2609
 
 ## D. Maroc — a quelle semaine l ecriture du benchmark a-t-elle cesse ?
 
@@ -259,21 +259,20 @@ Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
   2026-11-09    2276    2276             100.0 %
   2026-11-16    1639    1639             100.0 %
   2026-11-23    1973    1973             100.0 %
-  2026-11-30    1336    1002             75.0 %
+  2026-11-30    1336    1336             100.0 %
 
 ## E. Nigeria — la SEC publie-t-elle plus recent que notre base ?
 
-  Derniere VL Nigeria en base : 2026-11-13
+  Derniere VL Nigeria en base : 2026-11-20
   Fichier lu : /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/sec_ng_latest.csv
-  13481568 o, modifie le 2026-11-30 10:00
+  13792774 o, modifie le 2026-12-07 10:00
 
-  Lignes CSV exploitables : 10173 (63 illisibles ou prix <= 0)
-  Plage de dates publiee  : 2026-01-02 → 2026-11-13
+  Lignes CSV exploitables : 10404 (66 illisibles ou prix <= 0)
+  Plage de dates publiee  : 2026-01-02 → 2026-11-20
 
   Les 12 dates les plus recentes du fichier :
     date         lignes   posterieure a la base ?
     ----------   ------   -----------------------
-    2026-08-28   227      non
     2026-09-04   227      non
     2026-09-11   227      non
     2026-09-18   228      non
@@ -285,6 +284,7 @@ Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
     2026-10-30   230      non
     2026-11-06   230      non
     2026-11-13   231      non
+    2026-11-20   231      non
 
   VERDICT : le fichier ne contient AUCUNE date posterieure a la base.
   La chaine d import n a rien a inserer. Le retard vient de la SOURCE,
@@ -296,7 +296,7 @@ Mesure le 2026-12-06 15:28:00 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_cas_isoles.js ##########
 
 === CAS ISOLES — ruptures hors defaut de devise SEC ===
-Mesure le 2026-12-06 15:28:13 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:54:21 UTC — LECTURE SEULE
 
 ## A. Fonds dont la rupture n est pas un taux de change
 
@@ -387,13 +387,13 @@ Mesure le 2026-12-06 15:28:13 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_classement_index_plan.js ##########
 === L0.b — PLAN D EXECUTION DU CLASSEMENT LOCAL, ET CONTENU REEL DU CRON ===
-Mesure le 2026-12-06 15:29:12 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:20 UTC — LECTURE SEULE
 
 ## 1. Index existants sur `performences`
-  PRIMARY                            (id) [UNIQUE] cardinalite ≈ 103778
-  idx_perf_fond_id                   (fond_id) cardinalite ≈ 2117
-  idx_perf_code_isin                 (code_ISIN) cardinalite ≈ 1421
-  idx_perf_date                      (date) cardinalite ≈ 3243
+  PRIMARY                            (id) [UNIQUE] cardinalite ≈ 103836
+  idx_perf_fond_id                   (fond_id) cardinalite ≈ 2119
+  idx_perf_code_isin                 (code_ISIN) cardinalite ≈ 1422
+  idx_perf_date                      (date) cardinalite ≈ 3244
   idx_perf_nat_fond_date             (categorie_nationale, fond_id, date) cardinalite ≈ 72
   idx_perf_reg_fond_date             (categorie_fundafrica_regionale, fond_id, date) cardinalite ≈ 16
   idx_perf_glo_fond_date             (categorie_fundafrica_globale, fond_id, date) cardinalite ≈ 8
@@ -401,28 +401,28 @@ Mesure le 2026-12-06 15:29:12 UTC — LECTURE SEULE
   → L6 n a de sens que si cette reponse est NON.
 
 ## 2. Taille de `performences`
-  ≈ 103778 lignes | donnees 141.8 Mo | index 35.1 Mo | ratio index/donnees 0.25
+  ≈ 103836 lignes | donnees 141.8 Mo | index 35.1 Mo | ratio index/donnees 0.25
 
 ## 3. Cinq plus grosses categories nationales (selectivite)
-  OBLIGATIONS MAROC                           39353 lignes |  300 fonds | 37.9 % de la table
-  DIVERSIFIE MAROC                            17504 lignes |  146 fonds | 16.9 % de la table
-  ACTIONS MAROC                               16970 lignes |  125 fonds | 16.4 % de la table
+  OBLIGATIONS MAROC                           39407 lignes |  300 fonds | 38.0 % de la table
+  DIVERSIFIE MAROC                            17508 lignes |  146 fonds | 16.9 % de la table
+  ACTIONS MAROC                               16970 lignes |  125 fonds | 16.3 % de la table
   MONETAIRE MAROC                              9510 lignes |   72 fonds | 9.2 % de la table
-  DIVERSIFIE TUNISIE                           3685 lignes |   70 fonds | 3.6 % de la table
+  DIVERSIFIE TUNISIE                           3685 lignes |   70 fonds | 3.5 % de la table
 
 ## 4. Plan et duree de la sous-requete reelle (ranking.service.js:87-100)
-  OBLIGATIONS MAROC                  type=ref    key=idx_perf_nat_fond_date rows=  51889 extra="Using where; Using index"
-                                     cout=? | 20 ms | 300 lignes rendues
-  DIVERSIFIE MAROC                   type=ref    key=idx_perf_nat_fond_date rows=  33566 extra="Using where; Using index"
-                                     cout=? | 9 ms | 146 lignes rendues
+  OBLIGATIONS MAROC                  type=ref    key=idx_perf_nat_fond_date rows=  51918 extra="Using where; Using index"
+                                     cout=? | 19 ms | 300 lignes rendues
+  DIVERSIFIE MAROC                   type=ref    key=idx_perf_nat_fond_date rows=  33626 extra="Using where; Using index"
+                                     cout=? | 8 ms | 146 lignes rendues
   ACTIONS MAROC                      type=ref    key=idx_perf_nat_fond_date rows=  35552 extra="Using where; Using index"
-                                     cout=? | 8 ms | 125 lignes rendues
+                                     cout=? | 6 ms | 125 lignes rendues
   MONETAIRE MAROC                    type=ref    key=idx_perf_nat_fond_date rows=  18262 extra="Using where; Using index"
-                                     cout=? | 5 ms | 72 lignes rendues
+                                     cout=? | 4 ms | 72 lignes rendues
   DIVERSIFIE TUNISIE                 type=ref    key=idx_perf_nat_fond_date rows=   7334 extra="Using where; Using index"
-                                     cout=? | 3 ms | 70 lignes rendues
-  moyenne : 9 ms par sous-requete
-  → projection : 1 245 fonds x 3 niveaux x 9 ms ≈ 0.6 min de SQL seul — a comparer au --max-time du cron ci-dessous.
+                                     cout=? | 2 ms | 70 lignes rendues
+  moyenne : 8 ms par sous-requete
+  → projection : 1 245 fonds x 3 niveaux x 8 ms ≈ 0.5 min de SQL seul — a comparer au --max-time du cron ci-dessous.
 
 ## 5. Fonds actifs sans categorie (perimetre de la garde L7)
   sur 1269 fonds actifs : categorie_national nulle 8 | fundafrica_regionale nulle 67 | fundafrica_globale nulle 67
@@ -472,24 +472,24 @@ Mesure le 2026-12-06 15:29:12 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_classements.js ##########
 
 === FRAICHEUR DES CLASSEMENTS ET DES PERFORMANCES ===
-Mesure le 2026-12-06 15:29:12 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:20 UTC — LECTURE SEULE
 
 ## A. Tables de classement
 
-  classementfonds             3659 lignes — updated_at max = Fri Dec 04 2026 21: (1.8 j)
-  classementfonds_eurs        2704 lignes — updated_at max = Sat Dec 05 2026 22: (0.7 j)
-  classementfonds_usds        2722 lignes — updated_at max = Sat Dec 05 2026 22: (0.7 j)
-  performences              105505 lignes — updated_at max = aucune (?)
-  performences_eurs          61306 lignes — date max = Fri Dec 04 2026 00: (2.6 j)
-  performences_usds          61539 lignes — date max = Fri Dec 04 2026 00: (2.6 j)
+  classementfonds             3659 lignes — updated_at max = Fri Dec 04 2026 21: (2.9 j)
+  classementfonds_eurs        2704 lignes — updated_at max = Sun Dec 06 2026 22: (0.9 j)
+  classementfonds_usds        2722 lignes — updated_at max = Sun Dec 06 2026 22: (0.9 j)
+  performences              105563 lignes — updated_at max = aucune (?)
+  performences_eurs          61306 lignes — date max = Fri Dec 04 2026 00: (3.8 j)
+  performences_usds          61539 lignes — date max = Fri Dec 04 2026 00: (3.8 j)
 
 ## B. Retard des performances par pays
 
   pays        fonds  a jour      %  retard moy.  retard max
   ---------- ------ ------- ------ ------------ -----------
-  NIGERIA       333     328 98.5 %        4.0 j       665 j
-  CEMAC          34      34 100.0 %        0.0 j         0 j
+  NIGERIA       333     299 89.8 %        4.6 j       665 j
   TUNISIE       131     131 100.0 %        0.0 j         0 j
+  CEMAC          34      34 100.0 %        0.0 j         0 j
   UEMOA         109     109 100.0 %       -0.2 j         0 j
   MAROC         654     654 100.0 %       -2.0 j         0 j
 
@@ -509,7 +509,7 @@ Mesure le 2026-12-06 15:29:12 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_classement_tri_texte.js ##########
 === L0.d — LE TRI DU COMPARATEUR EST-IL LA CAUSE DU « DIVERGE » ? ===
-Mesure le 2026-12-06 15:29:22 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:29 UTC — LECTURE SEULE
 
 ## 0. Type REEL des colonnes en cause (la base fait foi, pas le modele)
   classementfonds.rank1erJanvier         varchar(255)
@@ -563,7 +563,7 @@ Mesure le 2026-12-06 15:29:22 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_classement_vs_perf.js ##########
 === L0.c — RANGS STOCKES CONTRE PERFORMANCES STOCKEES : QUATRE HYPOTHESES ===
-Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:46 UTC — LECTURE SEULE
 
 ## 0. Volumetrie de `classementfonds`
   type 1 (national) : 1257 lignes, 1257 fonds
@@ -596,11 +596,11 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
     ytd           146/146  exacts (100.0 %) | rho = 1.000
     ytdm           42/146  exacts ( 28.8 %) | rho = 0.995
     perfveille      1/146  exacts (  0.7 %) | rho = 0.445
-    perfveillem     0/146  exacts (  0.0 %) | rho = -0.030
+    perfveillem     0/146  exacts (  0.0 %) | rho = -0.013
     perf3m          1/146  exacts (  0.7 %) | rho = 0.655
     perf6m          1/146  exacts (  0.7 %) | rho = 0.710
     perf1an        12/137  exacts (  8.8 %) | rho = 0.959
-    perf3ans        2/130  exacts (  1.5 %) | rho = -0.012
+    perf3ans        2/131  exacts (  1.5 %) | rho = 0.009
     → meilleur candidat : ytd (rho 1.000, 100.0 % exacts) — c est bien le champ attendu, H2 ecartee
   H3 ex aequo sur ytd : 2/146 fonds dans 1 paquet(s), plus gros paquet = 2 fonds
                ecart de rang max = 0 | 0/146 ecarts STRICTEMENT superieurs au plus gros paquet → H3 suffit a tout expliquer : le correctif est le departage deterministe (L7), pas la reconstruction
@@ -664,19 +664,19 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
 
   cron                   cadence              journal le plus recent                  age  verdict
   ---------------------- -------------------- ---------------------------------- --------  ------------------------
-  cron_nigeria_weekly    lundi 10:00          africafunds_nigeria_20261130.log      6.2 j  ECHEC — 1 erreur(s)
-  cron_daily_update      lun-ven 20:00        africafunds_daily_20261204.log       42.1 h  OK
-  cron_daily_eur_usd     tous les j 21:30     cron_eur_usd.log                     17.4 h  ECHEC — 2 erreur(s)
-  cron_tunisie_daily     lun-ven 19:00        cron_tunisie.log                     44.5 h  OK
-  cron_brvm_daily        lun-ven 19:30        cron_brvm.log                        44.0 h  OK
-  cron_indices_daily     lun-ven 18:30        cron_indices_daily.log               44.8 h  OK  (reserve : Echecs scraping: 23)
-  cron_health_check      tous les j 22:00     africafunds_health_20261205.log      17.5 h  ECHEC — 2 probleme(s)
-  sync_production        toutes les heures    sync_production.log                   0.5 h  aucun marqueur de fin
+  cron_nigeria_weekly    lundi 10:00          africafunds_nigeria_20261207.log      8.8 h  ECHEC — 1 erreur(s)
+  cron_daily_update      lun-ven 20:00        africafunds_daily_20261204.log        2.9 j  OK
+  cron_daily_eur_usd     tous les j 21:30     cron_eur_usd.log                     20.8 h  ECHEC — 2 erreur(s)
+  cron_tunisie_daily     lun-ven 19:00        cron_tunisie.log                      3.0 j  OK
+  cron_brvm_daily        lun-ven 19:30        cron_brvm.log                         3.0 j  OK
+  cron_indices_daily     lun-ven 18:30        cron_indices_daily.log                0.2 h  OK  (reserve : Echecs scraping: 23)
+  cron_health_check      tous les j 22:00     africafunds_health_20261206.log      20.9 h  ECHEC — 2 probleme(s)
+  sync_production        toutes les heures    sync_production.log                   0.9 h  aucun marqueur de fin
 
 
 === FIN DES JOURNAUX EN ECHEC OU SANS VERDICT ===
 
---- cron_nigeria_weekly (ECHEC — 1 erreur(s)) — /var/log/africafunds_nigeria_20261130.log
+--- cron_nigeria_weekly (ECHEC — 1 erreur(s)) — /var/log/africafunds_nigeria_20261207.log
   | {"message":"EUR performances: 586/586 fonds traites, 0 erreur(s)","total":586,"traites":586,"erreurs":0}[6b/8] OK (HTTP 200)
   | [7a/8] Recalcul performances USD (fonds 1-600)...
   | {"message":"USD performances: 25/25 fonds traites, 0 erreur(s)","total":25,"traites":25,"erreurs":0}[7a/8] OK (HTTP 200)
@@ -689,7 +689,7 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
   | Ecarts    : 0 fonds
   | Aucun ecart. Rien a faire.
   | [8/8] OK
-  | === NIGERIA WEEKLY UPDATE TERMINE AVEC 1 ERREUR(S) Mon Nov 30 10:09:23 AM UTC 2026 ===
+  | === NIGERIA WEEKLY UPDATE TERMINE AVEC 1 ERREUR(S) Mon Dec  7 10:09:29 AM UTC 2026 ===
   | ========================================
 
 --- cron_daily_eur_usd (ECHEC — 2 erreur(s)) — /var/log/cron_eur_usd.log
@@ -706,22 +706,22 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
   |   performences_usds        61539 lignes / 1261 fonds
   |   classementfonds_eurs     2704 lignes / 1098 fonds
   |   classementfonds_usds     2722 lignes / 1102 fonds
-  | CRON EUR/USD TERMINE AVEC 2 ERREUR(S) — 2026-12-05 22:06:45
+  | CRON EUR/USD TERMINE AVEC 2 ERREUR(S) — 2026-12-06 22:05:31
 
---- cron_health_check (ECHEC — 2 probleme(s)) — /var/log/africafunds_health_20261205.log
-  |   eur_usd      /var/log/cron_eur_usd.log — 220 Ko, modifie il y a 0h
+--- cron_health_check (ECHEC — 2 probleme(s)) — /var/log/africafunds_health_20261206.log
+  |   eur_usd      /var/log/cron_eur_usd.log — 221 Ko, modifie il y a 0h
   |   nigeria      pas attendu aujourd'hui (pas lundi)
   | === RESUME ===
   | STATUT: 2 PROBLEME(S) DETECTE(S)
-  |   [!] NIGERIA: derniere VL il y a 22 jours (budget 14j)
-  |   [!] CEMAC: derniere VL il y a 723 jours (budget 400j)
+  |   [!] NIGERIA: derniere VL il y a 23 jours (budget 14j)
+  |   [!] CEMAC: derniere VL il y a 724 jours (budget 400j)
   |   [OK] TUNISIE: VL a jour
   |   [OK] UEMOA: VL a jour
   |   [OK] MAROC: VL a jour
   |   [OK] Classement local peuple
   |   [OK] Performances a jour sur 99.6 % des fonds
   |   [OK] Forex a jour
-  | === HEALTH CHECK TERMINE Sat Dec  5 10:00:04 PM UTC 2026 ===
+  | === HEALTH CHECK TERMINE Sun Dec  6 10:00:03 PM UTC 2026 ===
   | ========================================
 
 --- sync_production (aucun marqueur de fin) — /var/log/sync_production.log
@@ -729,13 +729,13 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
   | Etat production runtime: /var/lib/fundafrica/runtime/PRODUCTION_STATE.json
   | Le depot Git reste une source de code canonique, pas une sortie de cron.
   | ============================================
-  | SNAPSHOT PRODUCTION — 2026-12-06 15:00:01
+  | SNAPSHOT PRODUCTION — 2026-12-07 18:00:01
   | ============================================
   | --- Generation du snapshot base de donnees ---
-  |   -> Snapshot runtime genere: /var/lib/fundafrica/runtime/PRODUCTION_STATE.json (44890 octets)
+  |   -> Snapshot runtime genere: /var/lib/fundafrica/runtime/PRODUCTION_STATE.json (44880 octets)
   |   -> Git non modifie: aucun add/commit/push
   | ============================================
-  | SNAPSHOT TERMINE — 2026-12-06 15:00:17
+  | SNAPSHOT TERMINE — 2026-12-07 18:00:16
   | ============================================
   | Etat production runtime: /var/lib/fundafrica/runtime/PRODUCTION_STATE.json
   | Le depot Git reste une source de code canonique, pas une sortie de cron.
@@ -749,15 +749,15 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
 
 ============================================================
  DEVISE EMISE PAR L EXTRACTEUR SEC — MESURE
- Genere le 2026-12-06T15:29:41.358Z — LECTURE SEULE
+ Genere le 2026-12-07T18:55:47.409Z — LECTURE SEULE
 ============================================================
 
 ## A. Etat du CSV
 
    fichier   : /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/sec_ng_latest.csv
-   taille    : 12.86 Mo
-   modifie   : 2026-11-30T10:00:39.337Z (il y a 149.5 h)
-   lignes    : 10236
+   taille    : 13.15 Mo
+   modifie   : 2026-12-07T10:00:40.636Z (il y a 8.9 h)
+   lignes    : 10470
    colonnes  : 59
 
    En-tetes pertinents :
@@ -772,8 +772,8 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
 
 ## B. Devise emise, fonds en devise etrangere contre les autres
 
-   [devise de la MESURE] fonds DOLLAR/EUROBOND : USD=1162  NGN=643
-   Tous les autres fonds         : NGN=8393  USD=38
+   [devise de la MESURE] fonds DOLLAR/EUROBOND : USD=1203  NGN=643
+   Tous les autres fonds         : NGN=8584  USD=40
 
 ## C. Echantillon des lignes de fonds en devise etrangere
 
@@ -832,9 +832,9 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
       NGN / 10^4         18 lignes
       NGN / 10^5         290 lignes
       USD / 10^-2        2 lignes
-      USD / 10^0         570 lignes
-      USD / 10^1         36 lignes
-      USD / 10^2         515 lignes
+      USD / 10^0         589 lignes
+      USD / 10^1         38 lignes
+      USD / 10^2         535 lignes
 
 ## F. Ce que cela implique pour l etape 0
 
@@ -858,7 +858,7 @@ Mesure le 2026-12-06 15:29:40 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_detachees_sont_des_indices.js ##########
 === LES VL DETACHEES SONT-ELLES DES INDICES, ET NON DES FONDS ? ===
-Mesure le 2026-12-06 15:29:42 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:48 UTC — LECTURE SEULE
 
 ## 1. LES 17 IDENTIFIANTS, ET LEUR REGULARITE
    fund_id      VL  periode
@@ -909,7 +909,7 @@ Mesure le 2026-12-06 15:29:42 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_devise_declaree_nigeria.js ##########
 
 === DEVISE DECLAREE vs CONTENU REEL DE `value` — NIGERIA ===
-Mesure le 2026-12-06 15:29:43 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:49 UTC — LECTURE SEULE
 
 Fonds Nigeria examines : 340
   etiquette CONFORME au contenu : 122
@@ -922,19 +922,19 @@ Fonds Nigeria examines : 340
   ----- -------- ------ ------ ------  ---- ---
    2823 USD      NGN        31     31  oui  FBN DOLLAR FUND (FBN EUROBOND ) 
                                          100 % des VL collent au prix naira
-   2926 USD      NGN        23     10  oui  Zenith Balanced Strategy Fund
+   2926 USD      NGN        24     10  oui  Zenith Balanced Strategy Fund
                                          100 % des VL collent au prix naira
    2828 USD      NGN       214      6  oui  FBN EUROBOND (NIGERIA EUROBOND U
                                          100 % des VL collent au prix naira
    2829 USD      NGN       209      6  oui  FBN EUROBOND (NIGERIA EUROBOND U
                                          100 % des VL collent au prix naira
-   2927 USD      NGN        17      4  oui  Radix Money Market Fund
+   2927 USD      NGN        18      4  oui  Radix Money Market Fund
                                          100 % des VL collent au prix naira
-   2928 USD      NGN        17      4  oui  Apel Wealth Balanced Fund
+   2928 USD      NGN        18      4  oui  Apel Wealth Balanced Fund
                                          100 % des VL collent au prix naira
-   2929 USD      NGN        14      1  oui  Parthian Equity Fund
+   2929 USD      NGN        15      1  oui  Parthian Equity Fund
                                          100 % des VL collent au prix naira
-   2930 USD      NGN        14      1  oui  Alpha10 Halal Fund
+   2930 USD      NGN        15      1  oui  Alpha10 Halal Fund
                                          100 % des VL collent au prix naira
 
 ## Indetermines — a NE PAS basculer automatiquement (208 avec VL)
@@ -1027,42 +1027,42 @@ Fonds Nigeria examines : 340
 
   fonds    VL  couv   naira  dollar  verdict      nom
   ----- ----- ----- ------- -------  ------------ ---
-   2774   144   130    55 %     3 %  INDETERMINE  MERISTEM DOLLAR FUND
-   2778   140   126    43 %     7 %  INDETERMINE  ZEDCREST DOLLAR FUND
-   2765   136   122    58 %     3 %  INDETERMINE  CARDINALSTONE DOLLAR FUND
-   2766   131   117    47 %     7 %  INDETERMINE  COMERCIO PARTNERS DOLLAR FUND
-   2776    97    83    66 %     5 %  INDETERMINE  STL DOLLAR FUND
-   2771    93    79    52 %     5 %  INDETERMINE  CORONATION DOLLAR FUND
-   2773   124    73    62 %    16 %  INDETERMINE  GUARANTY TRUST DOLLAR FUND
-   2775    84    70    73 %     6 %  INDETERMINE  PARTHIAN DOLLAR FIXED INCOME F
-   2777    83    69    43 %    19 %  INDETERMINE  VETIVA USD FIXED INCOME FUND
-   2770    66    52    60 %     8 %  INDETERMINE  CFG AM FIXED INCOME DOLLAR FUN
-   2772    66    52    42 %    21 %  INDETERMINE  GREENWICH FIXED INCOME DOLLAR 
+   2774   145   130    55 %     3 %  INDETERMINE  MERISTEM DOLLAR FUND
+   2778   141   126    43 %     7 %  INDETERMINE  ZEDCREST DOLLAR FUND
+   2765   137   122    58 %     3 %  INDETERMINE  CARDINALSTONE DOLLAR FUND
+   2766   132   117    47 %     7 %  INDETERMINE  COMERCIO PARTNERS DOLLAR FUND
+   2776    98    83    66 %     5 %  INDETERMINE  STL DOLLAR FUND
+   2771    94    79    52 %     5 %  INDETERMINE  CORONATION DOLLAR FUND
+   2773   125    73    62 %    16 %  INDETERMINE  GUARANTY TRUST DOLLAR FUND
+   2775    85    70    73 %     6 %  INDETERMINE  PARTHIAN DOLLAR FIXED INCOME F
+   2777    84    69    43 %    19 %  INDETERMINE  VETIVA USD FIXED INCOME FUND
+   2770    67    52    60 %     8 %  INDETERMINE  CFG AM FIXED INCOME DOLLAR FUN
+   2772    67    52    42 %    21 %  INDETERMINE  GREENWICH FIXED INCOME DOLLAR 
    2804    52    51    69 %     0 %  INDETERMINE  FBN BLENDED DOLLAR FUND
    2823    31    31   100 %     0 %  NGN          FBN DOLLAR FUND (FBN EUROBOND 
-   2769    36    23    22 %    52 %  INDETERMINE  ALPHA10 DOLLAR FUND
-   2809    32    19    37 %    32 %  INDETERMINE  MYRTLE DOLLAR SHIELD FUND
-   2876    28    16    56 %    25 %  INDETERMINE  First Asset Dollar Fund (Retai
-   2877    30    16    56 %    25 %  INDETERMINE  First Asset Specialized Dollar
-   2878    30    16     6 %    81 %  USD          FCMBAM USD Bond Fund
-   2879    30    16    56 %    25 %  INDETERMINE  First Asset Blended Dollar Fun
-   2880    29    16    56 %    25 %  INDETERMINE  ValuAlliance Specialized Dolla
-   2926    23    10   100 %     0 %  NGN          Zenith Balanced Strategy Fund
+   2769    37    23    22 %    52 %  INDETERMINE  ALPHA10 DOLLAR FUND
+   2809    33    19    37 %    32 %  INDETERMINE  MYRTLE DOLLAR SHIELD FUND
+   2876    29    16    56 %    25 %  INDETERMINE  First Asset Dollar Fund (Retai
+   2877    31    16    56 %    25 %  INDETERMINE  First Asset Specialized Dollar
+   2878    31    16     6 %    81 %  USD          FCMBAM USD Bond Fund
+   2879    31    16    56 %    25 %  INDETERMINE  First Asset Blended Dollar Fun
+   2880    30    16    56 %    25 %  INDETERMINE  ValuAlliance Specialized Dolla
+   2926    24    10   100 %     0 %  NGN          Zenith Balanced Strategy Fund
    2828   214     6   100 %     0 %  NGN          FBN EUROBOND (NIGERIA EUROBOND
    2829   209     6   100 %     0 %  NGN          FBN EUROBOND (NIGERIA EUROBOND
-   2927    17     4   100 %     0 %  NGN          Radix Money Market Fund
-   2928    17     4   100 %     0 %  NGN          Apel Wealth Balanced Fund
-   2929    14     1   100 %     0 %  NGN          Parthian Equity Fund
-   2930    14     1   100 %     0 %  NGN          Alpha10 Halal Fund
+   2927    18     4   100 %     0 %  NGN          Radix Money Market Fund
+   2928    18     4   100 %     0 %  NGN          Apel Wealth Balanced Fund
+   2929    15     1   100 %     0 %  NGN          Parthian Equity Fund
+   2930    15     1   100 %     0 %  NGN          Alpha10 Halal Fund
    2931     2     0     0 %     0 %  INDETERMINE  First Asset Dollar Fund
    2932     3     0     0 %     0 %  INDETERMINE  Samtl Money Market Income Fund
-   2933     7     0     0 %     0 %  INDETERMINE  FSDH Global Fixed Opportunity 
-   2934     7     0     0 %     0 %  INDETERMINE  GDL Canary Balanced Fund
-   2935     7     0     0 %     0 %  INDETERMINE  Meristem Commodities Fund
-   2937     6     0     0 %     0 %  INDETERMINE  Samtl Money Market Fund
-   2942     5     0     0 %     0 %  INDETERMINE  Alpha Morgan Dollar Fund
-   2943     4     0     0 %     0 %  INDETERMINE  Custodian Money Market Fund
-   2949     1     0     0 %     0 %  INDETERMINE  Berkshire Money Market Fund
+   2933     8     0     0 %     0 %  INDETERMINE  FSDH Global Fixed Opportunity 
+   2934     8     0     0 %     0 %  INDETERMINE  GDL Canary Balanced Fund
+   2935     8     0     0 %     0 %  INDETERMINE  Meristem Commodities Fund
+   2937     7     0     0 %     0 %  INDETERMINE  Samtl Money Market Fund
+   2942     6     0     0 %     0 %  INDETERMINE  Alpha Morgan Dollar Fund
+   2943     5     0     0 %     0 %  INDETERMINE  Custodian Money Market Fund
+   2949     2     0     0 %     0 %  INDETERMINE  Berkshire Money Market Fund
 
   9 de ces fonds sur 27 couverts par le rejeu n ont AUCUNE VL
   correspondant a un prix en dollars publie par la SEC.
@@ -1070,13 +1070,13 @@ Fonds Nigeria examines : 340
 ## Consequence mesuree
 
   8 fonds declares USD contiennent en fait du naira.
-  539 VL en tirent aujourd hui un `value_USD` faux d un facteur ~1 400,
+  544 VL en tirent aujourd hui un `value_USD` faux d un facteur ~1 400,
   ainsi que les performances et classements USD qui en decoulent.
 
 
 ########## scripts/diag/ondemand/diag_doublons_et_orphelines_forme.js ##########
 === DOUBLONS ET ORPHELINES : DEFAUTS OU ARTEFACTS ? ===
-Mesure le 2026-12-06 15:29:48 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:55:54 UTC — LECTURE SEULE
 
 ## A. DOUBLONS DE VL — ou sont-ils, et portent-ils la meme valeur ?
   1890 paire(s) dupliquee(s) | 16125 ligne(s) en surnombre | pire paire : 14 exemplaires
@@ -1110,8 +1110,8 @@ Mesure le 2026-12-06 15:29:48 UTC — LECTURE SEULE
   Si oui, mon controle mesure un calendrier et non une corruption.
 
   pays       lignes perf  orphelines    taux  dates VL/an  rythme
-  MAROC            84532       52421  62.0 %          241  quotidien
-  NIGERIA          10823        8112  75.0 %           49  hebdomadaire
+  MAROC            84590       52462  62.0 %          241  quotidien
+  NIGERIA          10823        8112  75.0 %           50  hebdomadaire
   UEMOA             2628        1151  43.8 %          257  quotidien
   TUNISIE           6991         652   9.3 %          217  quotidien
   CEMAC              531         425  80.0 %            ?  ?
@@ -1130,12 +1130,12 @@ Mesure le 2026-12-06 15:29:48 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_doublons_vl_dryrun.js ##########
 === PHASE SECHE DE fix_doublons_vl.js ===
-Appel le 2026-12-06 15:30:15 UTC
+Appel le 2026-12-07 18:56:20 UTC
 Invoque SANS --execute : aucune ecriture possible.
 
 === DOUBLONS DE VL PORTANT ZERO ===
 Mode : DRY-RUN (aucune ecriture)
-Mesure le 2026-12-06 15:30:15 UTC
+Mesure le 2026-12-07 18:56:20 UTC
 
 0 paire(s) dupliquee(s), fonds reels uniquement.
 Rien a faire.
@@ -1146,12 +1146,12 @@ Rien a faire.
 ########## scripts/diag/ondemand/diag_ecart_csv_base.js ##########
 
 === ECART ENTRE LE FICHIER SEC RELU ET LA BASE ===
-Mesure le 2026-12-06 15:30:16 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:20 UTC — LECTURE SEULE
 CSV : /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/sec_ng_replay.csv
 
 Lignes CSV : 41626
 Fonds Nigeria en base : 340
-VL Nigeria en base : 77713
+VL Nigeria en base : 77743
 
 ## A. Appariement
 
@@ -1243,7 +1243,7 @@ VL Nigeria en base : 77713
 
 ########## scripts/diag/ondemand/diag_echelle_devise_nigeria.js ##########
 === ECHELLE DE DEVISE DES VL NIGERIANNES — LECTURE SEULE ===
-horodatage : 2026-12-06T15:30:21.370Z
+horodatage : 2026-12-07T18:56:25.662Z
 Aucune ecriture. SELECT uniquement.
 
 colonnes retenues : valorisations.date, valorisations.value, fond_investissements.dev_libelle
@@ -1251,17 +1251,17 @@ colonnes retenues : valorisations.date, valorisations.value, fond_investissement
 --- 1. Les deux groupes de valeurs, par fonds ---
   [1141] AFRINVEST DOLLAR FUND          declare=NGN   bas=   5 haut= 306 ratio=329.4  bloc bas 2022-03-25 -> 2025-12-24
   [1239] NOVA DOLLAR FIXED INCOME FUND  declare=NGN   bas=   7 haut= 285 ratio=224.9  bloc bas 2026-05-15 -> 2026-07-10
-  [2765] CARDINALSTONE DOLLAR FUND      declare=USD   bas=  17 haut= 119 ratio=877.6  bloc bas 2026-07-24 -> 2026-11-13
-  [2766] COMERCIO PARTNERS DOLLAR FUND  declare=USD   bas=  21 haut= 110 ratio=1242.3  bloc bas 2026-05-29 -> 2026-11-13
+  [2765] CARDINALSTONE DOLLAR FUND      declare=USD   bas=  18 haut= 119 ratio=877.6  bloc bas 2026-07-24 -> 2026-11-20
+  [2766] COMERCIO PARTNERS DOLLAR FUND  declare=USD   bas=  22 haut= 110 ratio=1242.3  bloc bas 2026-05-29 -> 2026-11-20
   [2768] FSL EUROBOND FUND              declare=NGN   bas=   9 haut=  62 ratio=1343.6  bloc bas 2026-05-15 -> 2026-07-10
-  [2771] CORONATION DOLLAR FUND         declare=USD   bas=  17 haut=  76 ratio=1357.7  bloc bas 2026-07-24 -> 2026-11-13
-  [2772] GREENWICH FIXED INCOME DOLLAR  declare=USD   bas=  24 haut=  42 ratio=1284.6  bloc bas 2026-05-22 -> 2026-11-13
-  [2773] GUARANTY TRUST DOLLAR FUND     declare=USD   bas=  27 haut=  97 ratio=1343.6  bloc bas 2026-05-15 -> 2026-11-13
-  [2774] MERISTEM DOLLAR FUND           declare=USD   bas=  17 haut= 127 ratio=974.1  bloc bas 2026-07-24 -> 2026-11-13
-  [2775] PARTHIAN DOLLAR FIXED INCOME F declare=USD   bas=  17 haut=  67 ratio=1328.5  bloc bas 2026-07-24 -> 2026-11-13
-  [2777] VETIVA USD FIXED INCOME FUND   declare=USD   bas=  26 haut=  57 ratio=1267  bloc bas 2026-05-15 -> 2026-11-13
-  [2778] ZEDCREST DOLLAR FUND           declare=USD   bas=  22 haut= 118 ratio=829.1  bloc bas 2026-05-29 -> 2026-11-13
-  [2809] MYRTLE DOLLAR SHIELD FUND      declare=USD   bas=  10 haut=  22 ratio=100  bloc bas 2026-07-10 -> 2026-09-11
+  [2771] CORONATION DOLLAR FUND         declare=USD   bas=  18 haut=  76 ratio=1357.7  bloc bas 2026-07-24 -> 2026-11-20
+  [2772] GREENWICH FIXED INCOME DOLLAR  declare=USD   bas=  25 haut=  42 ratio=1284.6  bloc bas 2026-05-22 -> 2026-11-20
+  [2773] GUARANTY TRUST DOLLAR FUND     declare=USD   bas=  28 haut=  97 ratio=1343.6  bloc bas 2026-05-15 -> 2026-11-20
+  [2774] MERISTEM DOLLAR FUND           declare=USD   bas=  18 haut= 127 ratio=974.1  bloc bas 2026-07-24 -> 2026-11-20
+  [2775] PARTHIAN DOLLAR FIXED INCOME F declare=USD   bas=  18 haut=  67 ratio=1328.5  bloc bas 2026-07-24 -> 2026-11-20
+  [2777] VETIVA USD FIXED INCOME FUND   declare=USD   bas=  27 haut=  57 ratio=1267  bloc bas 2026-05-15 -> 2026-11-20
+  [2778] ZEDCREST DOLLAR FUND           declare=USD   bas=  23 haut= 118 ratio=829.1  bloc bas 2026-05-29 -> 2026-11-20
+  [2809] MYRTLE DOLLAR SHIELD FUND      declare=USD   bas=  10 haut=  23 ratio=100  bloc bas 2026-07-10 -> 2026-09-11
   [2856] LEAD DOLLAR FIXED INCOME FUND  declare=NGN   bas=   8 haut= 123 ratio=762.3  bloc bas 2026-05-15 -> 2026-07-10
 
 --- 2. Les DEUX groupes, avec la devise declaree ---
@@ -1273,23 +1273,23 @@ ECHEC DU DIAGNOSTIC : You have an error in your SQL syntax; check the manual tha
 === IMPORT NIGERIA — POURQUOI PLUS AUCUNE VL DEPUIS LE 2026-08-10 ===
 
 [1] Journaux du cron hebdomadaire (/var/log/africafunds_nigeria_*.log)
-  africafunds_nigeria_20261026.log  (18932 o, modifie le 2026-10-26 10:09:13)
   africafunds_nigeria_20261102.log  (19565 o, modifie le 2026-11-02 10:09:40)
   africafunds_nigeria_20261109.log  (19476 o, modifie le 2026-11-09 10:09:12)
   africafunds_nigeria_20261116.log  (19714 o, modifie le 2026-11-16 10:09:32)
   africafunds_nigeria_20261123.log  (19932 o, modifie le 2026-11-23 10:09:21)
   africafunds_nigeria_20261130.log  (19845 o, modifie le 2026-11-30 10:09:23)
+  africafunds_nigeria_20261207.log  (19972 o, modifie le 2026-12-07 10:09:29)
 
-[2] Fin du dernier journal — /var/log/africafunds_nigeria_20261130.log
+[2] Fin du dernier journal — /var/log/africafunds_nigeria_20261207.log
   | Fonds SANS dividendes:     1184
-  | VL recalculees:            1019843
+  | VL recalculees:            1022496
   | Erreurs:                   0
   | 
   | Verification globale:
-  |   Total VL (value > 0):     1064055
-  |   Avec vl_ajuste > 0:       1063983
-  |   Avec vl_ajuste_EUR > 0:   1024040
-  |   Avec vl_ajuste_USD > 0:   1024040
+  |   Total VL (value > 0):     1066733
+  |   Avec vl_ajuste > 0:       1066661
+  |   Avec vl_ajuste_EUR > 0:   1026718
+  |   Avec vl_ajuste_USD > 0:   1026718
   |   Avec dividende > 0:       854
   | 
   | Termine.
@@ -1323,21 +1323,21 @@ ECHEC DU DIAGNOSTIC : You have an error in your SQL syntax; check the manual tha
   | Aucun ecart. Rien a faire.
   | [8/8] OK
   | 
-  | === NIGERIA WEEKLY UPDATE TERMINE AVEC 1 ERREUR(S) Mon Nov 30 10:09:23 AM UTC 2026 ===
+  | === NIGERIA WEEKLY UPDATE TERMINE AVEC 1 ERREUR(S) Mon Dec  7 10:09:29 AM UTC 2026 ===
   | ========================================
   | 
 
 [3] Artefacts d extraction attendus a la racine du depot
-  present sec_ng_latest.csv                13481568 o, modifie le 2026-11-30 10:00:39 — 10237 lignes
-  present sec_ng_audit_latest.csv          35219 o, modifie le 2026-11-30 10:00:39 — 47 lignes
-  present sec_ng_coherence_latest.csv      5 o, modifie le 2026-11-30 10:00:39 — 1 lignes
-  present sec_ng_coverage_latest.csv       881 o, modifie le 2026-11-30 10:00:39 — 2 lignes
-  present sec_ng_fuzzy_latest.csv          471 o, modifie le 2026-11-30 10:00:39 — 3 lignes
+  present sec_ng_latest.csv                13792774 o, modifie le 2026-12-07 10:00:40 — 10471 lignes
+  present sec_ng_audit_latest.csv          35989 o, modifie le 2026-12-07 10:00:40 — 48 lignes
+  present sec_ng_coherence_latest.csv      5 o, modifie le 2026-12-07 10:00:40 — 1 lignes
+  present sec_ng_coverage_latest.csv       894 o, modifie le 2026-12-07 10:00:40 — 2 lignes
+  present sec_ng_fuzzy_latest.csv          471 o, modifie le 2026-12-07 10:00:40 — 3 lignes
   present sec_ng_nav_extractor_v6.py       91088 o, modifie le 2026-08-29 14:45:15
 
 [4] Cache de telechargement sec_ng_downloads/
   9 fichiers. Les plus recents :
-    2026-11-23  2026
+    2026-12-07  2026
     2026-05-17  2018
     2026-05-17  2019
     2026-05-17  2020
@@ -1365,17 +1365,17 @@ ECHEC DU DIAGNOSTIC : You have an error in your SQL syntax; check the manual tha
   cron_health_check.sh       statut-commande:oui  curl-non-melange:oui  sortie-non-nulle:oui
 
 [7bis] Version du code REELLEMENT deployee
-  HEAD : b6a6694ab — chore(governance): certify all current Markdown [skip ci]
+  HEAD : ec0589e6c — chore(governance): certify all current Markdown [skip ci]
   present          correctif C8 (lots de performances non menteurs)
   present          budgets de fraicheur en source unique
   present          health check corrige
   present          correctif #73 (present, NON execute)
 
   Process PM2 :
-    api-monolith             online     redemarrages  174  depuis 902.4 h
-    fundafrique-frontend     online     redemarrages   50  depuis 909.2 h
-    worker-recalculation     online     redemarrages    3  depuis 2053.3 h
-    worker-data-import       online     redemarrages    3  depuis 2053.3 h
+    api-monolith             online     redemarrages  174  depuis 929.8 h
+    fundafrique-frontend     online     redemarrages   50  depuis 936.6 h
+    worker-recalculation     online     redemarrages    3  depuis 2080.7 h
+    worker-data-import       online     redemarrages    3  depuis 2080.7 h
 
 [8] Entrees crontab actives
   0 10 * * 1 /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/scripts/cron/cron_nigeria_weekly.sh >> /var/log/africafunds_nigeria.log 2>&1
@@ -1391,7 +1391,7 @@ ECHEC DU DIAGNOSTIC : You have an error in your SQL syntax; check the manual tha
 
 ########## scripts/diag/ondemand/diag_index_config_divergence.js ##########
 === INDEX_CONFIG EN TROIS COPIES : DETTE, OU DONNEE FAUSSE ? ===
-Mesure le 2026-12-06 15:30:22 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:26 UTC — LECTURE SEULE
 
 ## 0. TABLES D INDICES : indices, indice_categorie, indice_references, indice_comparaison, ref_indices_fundafrica, type_indice
   table retenue : `indice_references` | colonne d identite : `nom_indice`
@@ -1402,10 +1402,10 @@ Mesure le 2026-12-06 15:30:22 UTC — LECTURE SEULE
 
 ## 1. `Tunindex` ET `TUNINDEX` COEXISTENT-ILS EN BASE ?
   valeur exacte (casse respectee)       lignes  derniere
-  NSE All Share                           7019  2026-12-03
+  NSE All Share                           7020  2026-12-04
   Tunindex                                6996  2026-11-06
-  BRVM Composite                          6994  2026-12-04
-  MASI                                    6978  2026-12-04
+  BRVM Composite                          6995  2026-12-07
+  MASI                                    6979  2026-12-07
   MONIA                                   1000  2026-05-14
 
   → chaque indice n existe que sous une seule casse : la divergence des
@@ -1413,7 +1413,7 @@ Mesure le 2026-12-06 15:30:22 UTC — LECTURE SEULE
 
 ## 2. MONIA — mort faute de SOURCE, ou faute de DESTINATION ?
   (colonne de libelle sur `valorisations` : `indice_name`, lue dans le schema)
-  dans `indice_references` : 1000 valeur(s), de 2019-12-31 a 2026-05-14 (age 207 j)
+  dans `indice_references` : 1000 valeur(s), de 2019-12-31 a 2026-05-14 (age 208 j)
   VL portant MONIA comme indice : 0
   → HYPOTHESE CONFIRMEE. La SOURCE a produit des valeurs, mais AUCUNE VL
     ne porte MONIA. Le propagateur ne le connait pas, et son `pays` est
@@ -1440,7 +1440,7 @@ Mesure le 2026-12-06 15:30:22 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_mariadb_incident_timeline.js ##########
 
 === MARIADB — TIMELINE INCIDENTS RECENTS (LECTURE SEULE) ===
-Mesure le 2026-12-06T15:30:46.394Z
+Mesure le 2026-12-07T18:56:49.695Z
 
 
 --- etat systemd courant ---
@@ -1449,14 +1449,14 @@ Result=success
 NRestarts=0
 ExecMainStartTimestamp=Tue 2026-09-22 06:25:02 UTC
 ExecMainPID=3041009
-MemoryCurrent=4178227200
+MemoryCurrent=4206399488
 ActiveState=active
 SubState=running
 StateChangeTimestamp=Tue 2026-09-22 06:25:02 UTC
 ActiveEnterTimestamp=Tue 2026-09-22 06:25:02 UTC
 
 --- processus mariadbd courant ---
-MARIADB_PROCESS pid=3041009 uptime_s=6512745 rss_kb=3943164 rssanon_kb=3934336 private_dirty_kb=3935420 swap_kb=1927296
+MARIADB_PROCESS pid=3041009 uptime_s=6611508 rss_kb=3943152 rssanon_kb=3934456 private_dirty_kb=3935224 swap_kb=1927296
 
 --- listener TCP 3306 courant ---
 LISTEN 0      80                                       127.0.0.1:3306       0.0.0.0:*    users:(("mariadbd",pid=3041009,fd=19))
@@ -1490,11 +1490,11 @@ SEP21_MARIADB_START_OR_READY_PRESENT=YES
 
 ########## scripts/diag/ondemand/diag_masi_historique_ft.js ##########
 === SERIE HISTORIQUE MASI — ACCES DEPUIS S2 ===
-Mesure le 2026-12-06 15:30:47 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:50 UTC — LECTURE SEULE
 
 ## 1. Page tearsheet et extraction de l identifiant interne
   https://markets.ft.com/data/indices/tearsheet/historical?s=MASI:CAS
-  statut 200 | 80259 o
+  statut 200 | 80624 o
   identifiant interne : 601207
 
 ## 2. Point d acces historique
@@ -1538,7 +1538,7 @@ Mesure le 2026-12-06 15:30:47 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_nigeria_cadence_extraction.js ##########
 === NIGERIA : LA CADENCE D EXTRACTION TIENT-ELLE LE BUDGET ? ===
-Mesure le 2026-12-06 15:30:48 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:51 UTC — LECTURE SEULE
 
 ## 1. DELAI PUBLICATION - VALORISATION (releve sur la page d index)
   valorisation  mise en ligne  delai
@@ -1575,12 +1575,12 @@ Mesure le 2026-12-06 15:30:48 UTC — LECTURE SEULE
 ## 5. CLASSEURS 2026 EN CACHE — a perimetre egal (correction de ma mesure)
   Ma mesure precedente annoncait « 523 orphelins = parsing en echec ». Elle
   comparait un CSV limite a l annee courante a un cache couvrant 2022-2026.
-  46 classeur(s) 2026 en cache
+  47 classeur(s) 2026 en cache
   Le CSV du 26/10 en declare 41 lus. Un ecart ici — et SEULEMENT ici —
   signalerait un parsing en echec.
 
 ## 6. TRACE DE L ETAPE [1/8] AU DERNIER CRON HEBDOMADAIRE
-  africafunds_nigeria_20261130.log
+  africafunds_nigeria_20261207.log
   | [1/8] Extraction SEC Nigeria (2026)...
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_10th_April_2026.xlsx | rows=222 | dates=2026-04-10
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_10th_July_2026.xlsx | rows=223 | dates=2026-07-10
@@ -1599,6 +1599,7 @@ Mesure le 2026-12-06 15:30:48 UTC — LECTURE SEULE
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_18th_September_2026.xlsx | rows=228 | dates=2026-09-18
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_19th_June_2026.xlsx | rows=222 | dates=2026-06-19
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_20th_February_2026.xlsx | rows=216 | dates=2026-02-20
+  | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_20th_November_2026.XLSX | rows=234 | dates=2026-11-20
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_21st_August_2026.xlsx | rows=227 | dates=2026-08-21
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_22nd_May_2026.xlsx | rows=221 | dates=2026-05-22
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_23rd_January_2026.xlsx | rows=214 | dates=2026-01-23
@@ -1608,48 +1609,46 @@ Mesure le 2026-12-06 15:30:48 UTC — LECTURE SEULE
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_25th_September_2026.XLSX | rows=230 | dates=2026-09-25
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_26th_June_2026.xlsx | rows=222 | dates=2026-06-26
   | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_27th_February_2026.xlsx | rows=217 | dates=2026-02-27
-  | [OK] 2026 | Net_Asset_Value_and_Unit_Price_as_at_27th_March_2026.xlsx | rows=219 | dates=2026-03-27
 
 === FIN — aucune ecriture effectuee ===
 
 ########## scripts/diag/ondemand/diag_nigeria_csv_vers_base.js ##########
 === NIGERIA : POURQUOI LE CSV N ARRIVE-T-IL PAS EN BASE ? ===
-Mesure le 2026-12-06 15:30:48 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:51 UTC — LECTURE SEULE
 
 ## 1. LA BASE
-  78297 VL nigerianes | derniere date : 2026-11-13
-  dernieres dates : 2026-11-13 (30), 2026-11-06 (29), 2026-10-30 (29), 2026-10-23 (29), 2026-10-16 (28), 2026-10-09 (27), 2026-10-02 (27), 2026-09-25 (24)
+  78327 VL nigerianes | derniere date : 2026-11-20
+  dernieres dates : 2026-11-20 (30), 2026-11-13 (30), 2026-11-06 (29), 2026-10-30 (29), 2026-10-23 (29), 2026-10-16 (28), 2026-10-09 (27), 2026-10-02 (27)
   fonds nigerians : 339 actifs, 1 inactifs
 
 ## 2. LE CSV
   /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/sec_ng_latest.csv
-  13.5 Mo, modifie le 2026-11-30 10:00
-  10236 lignes | colonnes : ﻿source_file, source_url, source_title, source_page_url, source_year_page, downloaded_at_utc, file_size_bytes, sheet_name, source_row_number, header_row_number …
-  46 dates valides | de 2026-01-02 a 2026-11-13
-  8 plus recentes : 2026-09-25, 2026-10-02, 2026-10-09, 2026-10-16, 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13
+  13.8 Mo, modifie le 2026-12-07 10:00
+  10470 lignes | colonnes : ﻿source_file, source_url, source_title, source_page_url, source_year_page, downloaded_at_utc, file_size_bytes, sheet_name, source_row_number, header_row_number …
+  47 dates valides | de 2026-01-02 a 2026-11-20
+  8 plus recentes : 2026-10-02, 2026-10-09, 2026-10-16, 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-11-20
 
-## 3. CAUSE (1) — la source a-t-elle des dates POSTERIEURES a 2026-11-13 ?
-  0 ligne(s) du CSV portent une date > 2026-11-13
+## 3. CAUSE (1) — la source a-t-elle des dates POSTERIEURES a 2026-11-20 ?
+  0 ligne(s) du CSV portent une date > 2026-11-20
   → CAUSE (1) CONFIRMEE : il n y a RIEN de plus recent a importer.
     Le defaut est en amont, chez la SEC ou dans l extraction, pas dans
     l import. `C4.NIGERIA` mesure alors la fraicheur de la SOURCE, et le
     budget de 14 jours est peut-etre simplement inadapte a sa cadence.
-    cadence recente du CSV (dates par mois) : 2026-06:4, 2026-07:5, 2026-08:4, 2026-09:4, 2026-10:5, 2026-11:2
+    cadence recente du CSV (dates par mois) : 2026-06:4, 2026-07:5, 2026-08:4, 2026-09:4, 2026-10:5, 2026-11:3
 
 ########## scripts/diag/ondemand/diag_nigeria_extraction_amont.js ##########
 === NIGERIA : L EXTRACTION A-T-ELLE RATE QUELQUE CHOSE EN AMONT ? ===
-Mesure le 2026-12-06 15:30:49 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:52 UTC — LECTURE SEULE
 
-CSV : 10236 lignes, modifie le 2026-11-30 10:00
+CSV : 10470 lignes, modifie le 2026-12-07 10:00
 
 ## 1. DATES DE TELECHARGEMENT declarees dans le CSV
-  2026-11-30  10236 ligne(s)
-  dernier telechargement : 2026-11-30 (il y a 7 j)
-  → le dernier telechargement a 7 j : l extraction n a RIEN TENTE
-    de recent. Piste (B) : c est chez nous.
+  2026-12-07  10470 ligne(s)
+  dernier telechargement : 2026-12-07 (il y a 1 j)
+  → l extraction a bien TELECHARGE recemment. Si rien de neuf n en sort,
+    c est que la source etait muette : piste (A).
 
-## 2. CLASSEURS LUS par l extraction : 46
-  2026-09-11     228 lignes  Net_Asset_Value_and_Unit_Price_as_at_11th_September_2026.xlsx
+## 2. CLASSEURS LUS par l extraction : 47
   2026-09-18     228 lignes  Net_Asset_Value_and_Unit_Price_as_at_18th_September_2026.xlsx
   2026-09-25     230 lignes  Net_Asset_Value_and_Unit_Price_as_at_25th_September_2026.XLSX
   2026-10-02     228 lignes  Net_Asset_Value_and_Unit_Price_as_at_2nd_October_2026.xlsx
@@ -1659,16 +1658,18 @@ CSV : 10236 lignes, modifie le 2026-11-30 10:00
   2026-10-30     230 lignes  Net_Asset_Value_and_Unit_Price_as_at_30th_October_2026.XLSX
   2026-11-06     231 lignes  Net_Asset_Value_and_Unit_Price_as_at_6th_November_2026.XLSX
   2026-11-13     231 lignes  Net_Asset_Value_and_Unit_Price_as_at_13th_November_2026.XLSX
+  2026-11-20     234 lignes  Net_Asset_Value_and_Unit_Price_as_at_20th_November_2026.XLSX
 
-  classeur le plus recent : Net_Asset_Value_and_Unit_Price_as_at_13th_November_2026.XLSX
-  derniere date qu il porte : 2026-11-13
-  url : https://sec.gov.ng/documents/1544/Net_Asset_Value_and_Unit_Price_as_at_13th_November_2026.XLSX
+  classeur le plus recent : Net_Asset_Value_and_Unit_Price_as_at_20th_November_2026.XLSX
+  derniere date qu il porte : 2026-11-20
+  url : https://sec.gov.ng/documents/1547/Net_Asset_Value_and_Unit_Price_as_at_20th_November_2026.XLSX
   page d index : https://sec.gov.ng/for-operators/keep-track-of-capital-market-data/net-asset-value-data/weekly-net-asset-value-for-cis/2026-weekly-nav-for-cis/
   → c est cette URL qu il faut ouvrir pour savoir si la SEC a publie depuis.
 
 ## 3. FICHIERS TELECHARGES SUR LE DISQUE vs CLASSEURS LUS
-  569 classeur(s) sur le disque
+  570 classeur(s) sur le disque
   telecharge le          Mo  lu ?   nom
+  2026-12-07 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_20th_November_202
   2026-11-23 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_13th_November_202
   2026-11-16 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_6th_November_2026
   2026-11-16 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_30th_October_2026
@@ -1680,9 +1681,8 @@ CSV : 10236 lignes, modifie le 2026-11-30 10:00
   2026-10-05 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_18th_September_20
   2026-09-21 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_4th_September_202
   2026-09-21 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_11th_September_20
-  2026-09-14 10:00      0.1  oui   Net_Asset_Value_and_Unit_Price_as_at_28th_August_2026.
 
-  perimetre de comparaison : annee(s) 2026 — 46 classeur(s) sur 569 en cache
+  perimetre de comparaison : annee(s) 2026 — 47 classeur(s) sur 570 en cache
   Aucun orphelin dans le perimetre : tout ce qui est telecharge est lu.
   → l extraction ne perd rien au parsing. Le defaut est AVANT le
     telechargement. Mesure du 2026-10-28 sur la page d index de la SEC :
@@ -1701,7 +1701,7 @@ CSV : 10236 lignes, modifie le 2026-11-30 10:00
 
 ########## scripts/diag/ondemand/diag_nigeria_liens_vus.js ##########
 === LA PAGE D INDEX LIVRE-T-ELLE LE 1537 A NOTRE CODE ? ===
-Mesure le 2026-12-06 15:30:50 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:54 UTC — LECTURE SEULE
 Une requete GET sur la page publique que le cron interroge chaque lundi.
 
 ## 1. REPONSE : HTTP 200, 123995 octets
@@ -1752,7 +1752,7 @@ Une requete GET sur la page publique que le cron interroge chaque lundi.
 ########## scripts/diag/ondemand/diag_perf10ans_zero_ou_ancrage.js ##########
 === perf10ans : ZERO ARTEFACT EN BASE, OU ANCRAGE TROP COURT ? ===
 Fonds instruit : 1543
-Mesure le 2026-12-06 15:30:51 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:56:55 UTC — LECTURE SEULE
 
 ## 1. Type REEL des colonnes longues (la base fait foi)
   perf10ans      double
@@ -1761,10 +1761,10 @@ Mesure le 2026-12-06 15:30:51 UTC — LECTURE SEULE
   perf8ans       double
 
 ## 2. Distribution des zeros exacts sur toute la table
-  perf5ans     105505 lignes | NULL   3539 | '-'  12672 | zero exact  27270 (25.8 %) | autre  74696
-  perf8ans     105505 lignes | NULL   5528 | '-'  35254 | zero exact  35254 (33.4 %) | autre  64723
-  perf10ans    105505 lignes | NULL   6174 | '-'  41714 | zero exact  41714 (39.5 %) | autre  57617
-  perf10ansm   105505 lignes | NULL  47581 | '-'      0 | zero exact    368 (0.3 %) | autre  57556
+  perf5ans     105563 lignes | NULL   3538 | '-'  12672 | zero exact  27275 (25.8 %) | autre  74750
+  perf8ans     105563 lignes | NULL   5510 | '-'  35292 | zero exact  35292 (33.4 %) | autre  64761
+  perf10ans    105563 lignes | NULL   6156 | '-'  41752 | zero exact  41752 (39.6 %) | autre  57655
+  perf10ansm   105563 lignes | NULL  47601 | '-'      0 | zero exact    368 (0.3 %) | autre  57594
   → une part elevee de zeros exacts, surtout si les tirets sont a 0,
     indique une coercition de la chaine '-' vers 0 (sql_mode non strict).
 
@@ -1783,34 +1783,34 @@ Mesure le 2026-12-06 15:30:51 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_perf_colonnes_manquantes.js ##########
 === L0.a — RATIOS MANQUANTS SUR LA LIGNE MAX(date), ET COUT D UN APPEL DE RATIOS ===
-Mesure le 2026-12-06 15:30:59 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:03 UTC — LECTURE SEULE
 
 ## 1. Volumetrie de `performences`
-  105505 lignes | 1263 fonds distincts | de NaN-NaN-NaN a 2026-12-04
+  105563 lignes | 1263 fonds distincts | de NaN-NaN-NaN a 2026-12-04
 
 ## 2. Ligne MAX(date) de chaque fonds actif — ratios absents (NULL ou `-`)
    LIGNE DE BASE : apres le rattrapage, ces nombres ne doivent pas augmenter.
-  NIGERIA         333 fonds | volatility3an vide :  158 | les 10 ratios vides :  148 (44.4 %) | retard perf.    4.0 j
-  MAROC           654 fonds | volatility3an vide :   69 | les 10 ratios vides :   68 (10.4 %) | retard perf.   -2.0 j
+  NIGERIA         333 fonds | volatility3an vide :  158 | les 10 ratios vides :  148 (44.4 %) | retard perf.    4.6 j
+  MAROC           654 fonds | volatility3an vide :   68 | les 10 ratios vides :   67 (10.2 %) | retard perf.   -2.0 j
   CEMAC            34 fonds | volatility3an vide :   32 | les 10 ratios vides :   32 (94.1 %) | retard perf.    0.0 j
   UEMOA           109 fonds | volatility3an vide :   15 | les 10 ratios vides :   15 (13.8 %) | retard perf.   -0.2 j
   TUNISIE         131 fonds | volatility3an vide :   13 | les 10 ratios vides :   13 (9.9 %) | retard perf.    0.0 j
-  TOTAL          1261 fonds | les 10 ratios vides : 276 (21.9 %)
+  TOTAL          1261 fonds | les 10 ratios vides : 275 (21.8 %)
 
 ## 3. Perimetre reel du rattrapage (sans `--force`)
+  NIGERIA          39 fonds a rattraper
   MAROC            10 fonds a rattraper
-  NIGERIA          10 fonds a rattraper
   UEMOA             4 fonds a rattraper
-  TOTAL            24 fonds
+  TOTAL            53 fonds
 
 ## 4. Temps de reponse de `/api/ratiosnewithdate/3/:fond/:date`
    Ce chiffre seul dicte la duree de L3 : il sera multiplie par le perimetre ci-dessus.
-  fonds   569 (MAROC   ) date=2026-11-27 → HTTP 200 en    214 ms, 1236 octets
-  fonds  1141 (NIGERIA ) date=2026-07-10 → HTTP 200 en    542 ms, 1713 octets
-  fonds  1539 (UEMOA   ) date=2024-11-01 → HTTP 200 en   1204 ms, 2116 octets
-  moyenne : 653 ms sur 3 appel(s) reussi(s)
-  → projection L3 : 24 fonds x 1 appel(s) ≈ 0.00 h
-  → projection L3 : 24 fonds x 3 appel(s) ≈ 0.01 h
+  fonds   569 (MAROC   ) date=2026-11-27 → HTTP 200 en    259 ms, 1236 octets
+  fonds  1141 (NIGERIA ) date=2026-07-10 → HTTP 200 en    424 ms, 1713 octets
+  fonds  1539 (UEMOA   ) date=2024-11-01 → HTTP 200 en   1171 ms, 2116 octets
+  moyenne : 618 ms sur 3 appel(s) reussi(s)
+  → projection L3 : 53 fonds x 1 appel(s) ≈ 0.01 h
+  → projection L3 : 53 fonds x 3 appel(s) ≈ 0.03 h
 
 ## 4bis. Type REEL des colonnes de ratios, et mode SQL
   alpha3an         double         nullable=YES
@@ -1822,21 +1822,21 @@ Mesure le 2026-12-06 15:30:59 UTC — LECTURE SEULE
   table performences : 97 colonnes au total — c est le denominateur du « 0 divergence sur N colonnes » attendu en L1.
   sql_mode : IGNORE_SPACE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
   → mode strict : NON (une ecriture de `-` dans un DOUBLE donnerait 0 — faux ratio valide)
-  volatility3an sur 105505 lignes : 9733 NULL | 11803 exactement 0 | 83969 > 0 | 0 < 0
+  volatility3an sur 105563 lignes : 9732 NULL | 11808 exactement 0 | 84023 > 0 | 0 < 0
   → des zeros exacts existent : a instruire, une volatilite nulle n a pas de sens financier
 
 ## 5. Prerequis de la migration L2 (horodatage des classements)
   DB_SYNC_ALTER  : ABSENTE | vaut 'true' : non
   DB_SYNC        : ABSENTE | vaut 'true' : non
   classementfonds        ≈ 3609 lignes | donnees 2.0 Mo | index 0.2 Mo
-  classementfonds_eurs   ≈ 2440 lignes | donnees 2.0 Mo | index NaN Mo
-  classementfonds_usds   ≈ 2602 lignes | donnees 2.0 Mo | index NaN Mo
+  classementfonds_eurs   ≈ 2566 lignes | donnees 2.0 Mo | index NaN Mo
+  classementfonds_usds   ≈ 2776 lignes | donnees 2.0 Mo | index NaN Mo
 
 === FIN L0.a — aucune ecriture effectuee ===
 
 ########## scripts/diag/ondemand/diag_perf_locale_equivalence.js ##########
 === PERFORMANCES LOCALES — EQUIVALENCE CALCUL DIRECT / ROUTE API ===
-Mesure le 2026-12-06 15:31:05 UTC — DRY-RUN, AUCUNE ECRITURE
+Mesure le 2026-12-07 18:57:08 UTC — DRY-RUN, AUCUNE ECRITURE
 
 ########## NIGERIA
 Options: pays=NIGERIA, force=false, mode=DRY-RUN (aucune ecriture), limit=10
@@ -1973,7 +1973,7 @@ Termine.
 ########## scripts/diag/ondemand/diag_plan_dollar.js ##########
 
 === OPTION DOLLAR — COUT MESURE AVANT ECRITURE ===
-Mesure le 2026-12-06 15:31:34 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:36 UTC — LECTURE SEULE
 
 Fonds pour lesquels la SEC publie au moins une mesure en dollars : 41
 
@@ -2042,7 +2042,7 @@ Les VL hors de cette periode ne sont pas jugees ici — le rejeu ne les couvre p
 ########## scripts/diag/ondemand/diag_plan_naira.js ##########
 
 === CORRECTION VERS LE NAIRA — CE QUI SERAIT ECRIT ===
-Mesure le 2026-12-06 15:31:39 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:40 UTC — LECTURE SEULE
 
 Lignes CSV portant un prix naira explicite : 40867 sur 41626
 Fenetre couverte par le rejeu : 2022-01-07 -> 2026-08-14
@@ -2145,7 +2145,7 @@ Ruptures d echelle Nigeria encore en base : 140
 ########## scripts/diag/ondemand/diag_plateaux_nigeria.js ##########
 
 === SEGMENTS EN DOLLARS DANS DES SERIES EN NAIRA — NIGERIA ===
-Mesure le 2026-12-06 15:31:44 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:45 UTC — LECTURE SEULE
 
 ## Ce que la source revele
 
@@ -2193,27 +2193,27 @@ Mesure le 2026-12-06 15:31:44 UTC — LECTURE SEULE
 
   fonds dev     VL  dollars  conformes  ecarts   hors  nom
   ----- ---- ----- -------- ---------- ------- ------  ---
-   2777 USD     83       13         30      25     15  VETIVA USD FIXED INCOME FU
-   2878 USD     30       13          1       2     14  FCMBAM USD Bond Fund
-   2769 USD     36       12          5       5     14  ALPHA10 DOLLAR FUND
-   2773 USD    124       12         45      16     51  GUARANTY TRUST DOLLAR FUND
-   2772 USD     66       11         22      18     15  GREENWICH FIXED INCOME DOL
+   2777 USD     84       13         30      25     16  VETIVA USD FIXED INCOME FU
+   2878 USD     31       13          1       2     15  FCMBAM USD Bond Fund
+   2769 USD     37       12          5       5     15  ALPHA10 DOLLAR FUND
+   2773 USD    125       12         45      16     52  GUARANTY TRUST DOLLAR FUND
+   2772 USD     67       11         22      18     16  GREENWICH FIXED INCOME DOL
    2768 NGN     71        9         40      20      2  FSL EUROBOND FUND
-   2778 USD    140        9         54      62     15  ZEDCREST DOLLAR FUND
-   2766 USD    131        8         55      53     15  COMERCIO PARTNERS DOLLAR F
+   2778 USD    141        9         54      62     16  ZEDCREST DOLLAR FUND
+   2766 USD    132        8         55      53     16  COMERCIO PARTNERS DOLLAR F
    2856 NGN    131        8         34      87      2  LEAD DOLLAR FIXED INCOME F
    1239 NGN    292        7         78     148     59  NOVA DOLLAR FIXED INCOME F
-   2809 USD     32        6          7       5     14  MYRTLE DOLLAR SHIELD FUND
-   2765 USD    136        4         71      46     15  CARDINALSTONE DOLLAR FUND
-   2770 USD     66        4         31      16     15  CFG AM FIXED INCOME DOLLAR
-   2771 USD     93        4         41      33     15  CORONATION DOLLAR FUND
-   2774 USD    144        4         71      54     15  MERISTEM DOLLAR FUND
-   2775 USD     84        4         51      14     15  PARTHIAN DOLLAR FIXED INCO
-   2776 USD     97        4         55      23     15  STL DOLLAR FUND
-   2876 USD     28        4          9       3     12  First Asset Dollar Fund (R
-   2877 USD     30        4          9       3     14  First Asset Specialized Do
-   2879 USD     30        4          9       3     14  First Asset Blended Dollar
-   2880 USD     29        4          9       2     14  ValuAlliance Specialized D
+   2809 USD     33        6          7       5     15  MYRTLE DOLLAR SHIELD FUND
+   2765 USD    137        4         71      46     16  CARDINALSTONE DOLLAR FUND
+   2770 USD     67        4         31      16     16  CFG AM FIXED INCOME DOLLAR
+   2771 USD     94        4         41      33     16  CORONATION DOLLAR FUND
+   2774 USD    145        4         71      54     16  MERISTEM DOLLAR FUND
+   2775 USD     85        4         51      14     16  PARTHIAN DOLLAR FIXED INCO
+   2776 USD     98        4         55      23     16  STL DOLLAR FUND
+   2876 USD     29        4          9       3     13  First Asset Dollar Fund (R
+   2877 USD     31        4          9       3     15  First Asset Specialized Do
+   2879 USD     31        4          9       3     15  First Asset Blended Dollar
+   2880 USD     30        4          9       2     15  ValuAlliance Specialized D
    1163 NGN    267        1        211      21     34  CARDINALSTONE FIXED INCOME
    1171 NGN    608        1        224       8    375  SFS FIXED INCOME FUND
    1183 NGN    453        1        188      44    220  CORONATION FIXED INCOME FU
@@ -2235,13 +2235,13 @@ Mesure le 2026-12-06 15:31:44 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_pool_connexions.js ##########
 === LE POOL DE CONNEXIONS MYSQL EST-IL EPUISE ? ===
-Mesure le 2026-12-06 15:31:49 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:50 UTC — LECTURE SEULE
 Cette mesure compte les connexions `Sleep`, que ma mesure precedente
 ecartait — et c est tout l enjeu.
 
 ## 1. TOUTES LES CONNEXIONS, PAR UTILISATEUR ET PAR ETAT
   utilisateur       etat         nombre  plus vieille
-  fund_opcvm        Sleep             7        1833 s
+  fund_opcvm        Sleep             7       17855 s
   fund_opcvm        Query             1           0 s
 
   total : 8 connexion(s) | dont 8 pour `fund_opcvm`
@@ -2266,7 +2266,10 @@ ecartait — et c est tout l enjeu.
   Une connexion en `Sleep` depuis des heures est detenue par du code qui
   ne l a jamais relachee. C est la signature d une fuite.
         idutilisateur            age  etat
-    564303fund_opcvm          31 min  Sleep
+    564816fund_opcvm         298 min  Sleep
+    569600fund_opcvm          58 min  Sleep
+    565717fund_opcvm          58 min  Sleep
+    564819fund_opcvm          58 min  Sleep
 
 ## CE QUE CELA IMPLIQUE
   Si le pool est sature ou proche de l etre, la correction porte sur les
@@ -2281,7 +2284,7 @@ ecartait — et c est tout l enjeu.
 ########## scripts/diag/ondemand/diag_rang_decale_diversifie_maroc.js ##########
 === QUEL FONDS EST DECALE, ET POURQUOI ? ===
 Categorie : DIVERSIFIE MAROC
-Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:50 UTC — LECTURE SEULE
 
 ## Fonds compares : 146 | decales : 0
   Aucun decalage : les rangs stockes correspondent exactement a l ordre de la production sur cette categorie.
@@ -2289,7 +2292,7 @@ Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_rang_doublon_ou_trou.js ##########
 === DOUBLON OU TROU DANS LES RANGS STOCKES ? ===
 Categorie : DIVERSIFIE MAROC
-Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:51 UTC — LECTURE SEULE
 
 ## 1. La suite des rangs stockes
   146 lignes | 146 rangs distincts | rang max 146
@@ -2315,7 +2318,7 @@ Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_rangs_permutation_invalide.js ##########
 === LES CLASSEMENTS STOCKES SONT-ILS DES PERMUTATIONS DE 1..N ? ===
-Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:51 UTC — LECTURE SEULE
 
 ## classementfonds
   3659 lignes | categorie lue dans `categorie_nationale` (rempli 3659/3659) | type_classement present
@@ -2394,7 +2397,7 @@ Mesure le 2026-12-06 15:31:50 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_ratiosnew_504.js ##########
 === ratiosnew : OU PASSENT LES 120 SECONDES ? ===
-Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:53 UTC — LECTURE SEULE
 
 ## 1. LA TABLE DU TAUX SANS RISQUE — `taux_sans_risques`
   (nom lu dans `information_schema`, pas deduit du nom du modele :
@@ -2409,20 +2412,20 @@ Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
   table historique : `tsrhistos`
   7739 ligne(s)
   pays          lignes    derniere     age
-  Maroc           7191  2024-06-07   912 j
-  UEMOA            137  2026-05-01   219 j
-  CEMAC            137  2026-05-01   219 j
-  NIGERIA          137  2026-05-01   219 j
-  TUNISIE          137  2026-05-01   219 j
+  Maroc           7191  2024-06-07   913 j
+  NIGERIA          137  2026-05-01   220 j
+  TUNISIE          137  2026-05-01   220 j
+  UEMOA            137  2026-05-01   220 j
+  CEMAC            137  2026-05-01   220 j
   → 1 pays dont le taux a plus de 400 jours : pour ceux-la le
     repli en dur s applique en pratique, meme si la table n est pas vide.
 
 ## 2. LE COUT D UN SEUL APPEL, MESURE
   pays du fonds 1141 : NIGERIA
-  tsr.max(date) par pays            0.7 ms
-  tsr.findOne par pays+date         0.8 ms
-  cout cumule par iteration : ~1.5 ms
-  → il suffit de ~77860 iteration(s) pour depasser 120 s.
+  tsr.max(date) par pays            1.6 ms
+  tsr.findOne par pays+date         1.1 ms
+  cout cumule par iteration : ~2.6 ms
+  → il suffit de ~45613 iteration(s) pour depasser 120 s.
 
 ## 3. COMBIEN D ITERATIONS, APRES COMBLEMENT DES TROUS ?
   La route etend les VL en jours CALENDAIRES avant de boucler :
@@ -2464,7 +2467,7 @@ Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_ratiosnew_ou_passe_le_temps.js ##########
 === ratiosnew : LES 120 SECONDES SONT-ELLES EN SQL OU EN JAVASCRIPT ? ===
-Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:53 UTC — LECTURE SEULE
 
 ## 0. AVANT LA REQUETE — 0 requete(s) active(s)
   (aucune — le bruit de fond est nul, la mesure sera lisible)
@@ -2475,7 +2478,7 @@ Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
 ## 2. CE QUE FAIT MYSQL PENDANT 20 SECONDES
      t  actives  plus longue  requete
     1s        0            —  
-  (la requete HTTP a repondu : 400 en 0.006s)
+  (la requete HTTP a repondu : 400 en 0.009s)
 
 ## 3. VERDICT
   1 echantillon(s) | 0.0 requete(s) active(s) en moyenne
@@ -2488,20 +2491,19 @@ Mesure le 2026-12-06 15:31:53 UTC — LECTURE SEULE
     route qu il faut — pas une optimisation SQL. Aucune des quatre
     hypotheses SQL que j avais avancees ne pouvait donc tenir.
 
-  reponse HTTP : 400 apres 0.006s
+  reponse HTTP : 400 apres 0.009s
 
 === FIN — aucune ecriture effectuee ===
 
 ########## scripts/diag/ondemand/diag_ratiosnew_pairs_sockets.js ##########
 === ratiosnew : QUEL PAIR LE PROCESSUS ATTEND-IL ? ===
-Mesure le 2026-12-06 15:31:54 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:54 UTC — LECTURE SEULE
 
 ## 1. LE PROCESSUS api-monolith
   pid 1198895 — node /var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/app.js
 
-## 2. AVANT LA REQUETE — 10 socket(s)
+## 2. AVANT LA REQUETE — 6 socket(s)
   port pair 3306     5 socket(s)
-  port pair 443      4 socket(s)
   port pair 0  [v6]  1 socket(s)
 
 ## 3. PENDANT /api/ratiosnew/2026/1141
@@ -2520,7 +2522,7 @@ Mesure le 2026-12-06 15:31:54 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_ratiosnew_profil_cpu.js ##########
 === ratiosnew : QUELLE FONCTION CONSOMME LES 120 SECONDES ? ===
-Mesure le 2026-12-06 15:31:55 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:57:55 UTC — LECTURE SEULE
 Profilage CPU dans un processus jetable. La route et la production
 ne sont pas modifiees.
 
@@ -2530,7 +2532,7 @@ ne sont pas modifiees.
 ## 1. PROFILAGE DE 15 SECONDES (avec v18.20.8)
   | SONDE_DEMARREE
   | ROUTEUR_MONTE
-  | SONDE_ECOUTE 35073
+  | SONDE_ECOUTE 46653
   | repondu 400
   | RESSOURCES_EN_SUSPENS {"PipeWrap":3,"TCPServerWrap":1,"Timeout":1}
 
@@ -2544,29 +2546,29 @@ ne sont pas modifiees.
 ## 1bis. LA MESURE A-T-ELLE EU LIEU ?
   routeur monte : OUI | sonde en ecoute : OUI
 
-## 2. 16699 echantillon(s) sur 18.4 s de profil
+## 2. 16602 echantillon(s) sur 18.2 s de profil
 
      part  fonction                      fichier:ligne
-   81.4 %  (idle)                        (inconnu):0
-    0.5 %  (garbage collector)           (inconnu):0
-    0.3 %  read                          (inconnu):0
+   82.1 %  (idle)                        (inconnu):0
+    0.6 %  (garbage collector)           (inconnu):0
     0.3 %  internalCompileFunction       node:internal/vm:72
+    0.2 %  read                          (inconnu):0
     0.2 %  refreshAttributes             node_modules/sequelize/lib/model.js:777
     0.2 %  read                          (inconnu):0
     0.2 %  read                          (inconnu):0
-    0.2 %  internalCompileFunction       node:internal/vm:72
     0.2 %  read                          (inconnu):0
     0.2 %  internalModuleReadJSON        (inconnu):0
+    0.2 %  internalCompileFunction       node:internal/vm:72
     0.1 %  internalCompileFunction       node:internal/vm:72
     0.1 %  internalCompileFunction       node:internal/vm:72
+    0.1 %  assertAndCreate               node_modules/mathjs/lib/cjs/utils/factory.js:39
     0.1 %  internalCompileFunction       node:internal/vm:72
-    0.1 %  internalModuleReadJSON        (inconnu):0
 
 ## 3. VERDICT
-  fonction la plus chaude : (idle) (81.4 %) — (inconnu):0
+  fonction la plus chaude : (idle) (82.1 %) — (inconnu):0
 
   → LA ROUTE N EST PAS LENTE : ELLE ATTEND. `(idle)` represente
-    81.4 % du temps. Le processus ne calcule pas, il est bloque sur
+    82.1 % du temps. Le processus ne calcule pas, il est bloque sur
     un `await` qui ne revient pas.
 
     Ce qui est donc ECARTE : le CPU JavaScript (ce profil), le volume de
@@ -2589,7 +2591,7 @@ ne sont pas modifiees.
 
 ########## scripts/diag/ondemand/diag_rattrapage_masi_dryrun.js ##########
 === RATTRAPAGE MASI — CE QU IL COUVRIRAIT, SANS RIEN ECRIRE ===
-Mesure le 2026-12-06 15:32:14 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:58:14 UTC — LECTURE SEULE
 
 ## A. Ce que la source publie, en UNE requete
 
@@ -2598,7 +2600,7 @@ Mesure le 2026-12-06 15:32:14 UTC — LECTURE SEULE
 
 ## B. Croisement avec indice_references
 
-  deja en base sur la periode : 49
+  deja en base sur la periode : 50
   seances a inserer           : 34
 
 ## C. Coherence de la serie
@@ -2638,19 +2640,19 @@ Mesure le 2026-12-06 15:32:14 UTC — LECTURE SEULE
 ########## scripts/diag/ondemand/diag_recalc_prepared_stmt_pressure.js ##########
 
 === PREPARED STATEMENT PRESSURE — READ ONLY ===
-Mesure: 2026-12-06T15:32:15.012Z
-STEP3_RECALC_EUR_USD funds=1267 vl_rows=1021881 dynamic_update_statements=2648 batch_size=500
-STEP4_RECALC_VL_AJUSTE funds=1268 vl_rows=1022466 dynamic_update_statements=5890 batch_size=200
+Mesure: 2026-12-07T18:58:15.448Z
+STEP3_RECALC_EUR_USD funds=1267 vl_rows=1021911 dynamic_update_statements=2648 batch_size=500
+STEP4_RECALC_VL_AJUSTE funds=1268 vl_rows=1022496 dynamic_update_statements=5890 batch_size=200
 COMBINED_DYNAMIC_UPDATE_STATEMENTS=8538
 MYSQL_MAX_PREPARED_STMT_COUNT=16382
 MYSQL_PERFORMANCE_SCHEMA=OFF
-MYSQL_PREPARED_STMT_COUNT_NOW=0
-MYSQL_COM_STMT_PREPARE_SINCE_RESTART=22926
-MYSQL_COM_STMT_EXECUTE_SINCE_RESTART=2841310
+MYSQL_PREPARED_STMT_COUNT_NOW=16
+MYSQL_COM_STMT_PREPARE_SINCE_RESTART=23053
+MYSQL_COM_STMT_EXECUTE_SINCE_RESTART=2862960
 MYSQL_COM_STMT_CLOSE_SINCE_RESTART=22
-MYSQL_MEMORY_USED_NOW=485140568
-MYSQL_UPTIME=6512841
-PREPARE_MINUS_THEORETICAL_DYNAMIC=14388
+MYSQL_MEMORY_USED_NOW=486466120
+MYSQL_UPTIME=6611601
+PREPARE_MINUS_THEORETICAL_DYNAMIC=14515
 NOTE=Step3 count is an upper geometry bound before currency/rate skips; current daily log reported 1249 funds and 994766 VL actually processed. Step4 geometry is exact for active-fund row batches. Com_stmt_prepare is server-global and cumulative, so numerical proximity is evidence for correlation, not causal identity.
 MUTATION=NONE
 
@@ -2664,13 +2666,13 @@ CONTRACT=GREEN
 
 ########## scripts/diag/ondemand/diag_runtime_state_vivant.js ##########
 === SNAPSHOT RUNTIME VIVANT (hors depot) ===
-Mesure le 2026-12-06 15:32:23 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:58:23 UTC — LECTURE SEULE
 
 ## 1. LE SNAPSHOT VIVANT
   /var/lib/fundafrica/runtime/PRODUCTION_STATE.json
   43.8 Ko
-  generated_at declare : 2026-12-06T15:00:01.632Z  — 0.5 h
-  derniere ecriture du fichier : 2026-12-06 15:00  — 0.5 h
+  generated_at declare : 2026-12-07T18:00:02.005Z  — 1.0 h
+  derniere ecriture du fichier : 2026-12-07 18:00  — 1.0 h
   → FRAIS (cron horaire). Utilisable comme etat courant.
 
 ## 2. CE QU IL CONTIENT
@@ -2678,7 +2680,7 @@ Mesure le 2026-12-06 15:32:23 UTC — LECTURE SEULE
   derniere VL par pays
     0                               {"pays":"CEMAC","nb_fonds":34,"nb_vl":2134,"derniere_date":"2024-12-12T00:00:00.000Z","premiere_
     1                               {"pays":"MAROC","nb_fonds":654,"nb_vl":581619,"derniere_date":"2026-12-03T00:00:00.000Z","premie
-    2                               {"pays":"NIGERIA","nb_fonds":338,"nb_vl":78050,"derniere_date":"2026-11-13T00:00:00.000Z","premi
+    2                               {"pays":"NIGERIA","nb_fonds":338,"nb_vl":78080,"derniere_date":"2026-11-20T00:00:00.000Z","premi
     3                               {"pays":"TUNISIE","nb_fonds":131,"nb_vl":316377,"derniere_date":"2026-12-04T00:00:00.000Z","prem
     4                               {"pays":"UEMOA","nb_fonds":111,"nb_vl":44286,"derniere_date":"2026-12-04T00:00:00.000Z","premier
 
@@ -2688,14 +2690,14 @@ Mesure le 2026-12-06 15:32:23 UTC — LECTURE SEULE
 In memory PM2 version: 6.0.14
 Local PM2 version: 6.0.13
 
-[{"pid":1198895,"name":"api-monolith","pm2_env":{"kill_retry_time":100,"windowsHide":true,"username":"root","treekill":true,"automation":true,"pmx":true,"instance_var":"NODE_APP_INSTANCE","watch":false,"autorestart":true,"autostart":true,"vizion":true,"merge_logs":true,"env":{"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 65128 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"198992","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 65128 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","api-monolith":{},"unique_id":"93da940b-463a-4b50-8b7c-aed399ed76ee"},"args":["--port","3005"],"namespace":"default","filter_env":[],"name":"api-monolith","node_args":[],"pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/app.js","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","exec_interpreter":"/root/.nvm/versions/node/v18.20.8/bin/node","exec_mode":"fork_mode","instances":1,"pm_out_log_path":"/root/.pm2/logs/api-monolith-out.log","pm_err_log_path":"/root/.pm2/logs/api-monolith-error.log","pm_pid_path":"/root/.pm2/pids/api-monolith-0.pid","km_link":false,"vizion_running":false,"NODE_APP_INSTANCE":0,"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 65128 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"198992","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 65128 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","unique_id":"93da940b-463a-4b50-8b7c-aed399ed76ee","status":"online","pm_uptime":1793322529446,"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"axm_monitor":{"Used Heap Size":{"value":"120.18","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":94.79,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"126.79","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.03","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.27","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":10,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true},"HTTP":{"value":0.13,"type":"internal/http/builtin/reqs","unit":"req/min","historic":true},"HTTP P95 Latency":{"value":1754.8499999999997,"type":"internal/http/builtin/latency/p95","unit":"ms","historic":true},"HTTP Mean Latency":{"value":383.5,"type":"internal/http/builtin/latency/p50","unit":"ms","historic":true}},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"api-monolith","module_version":"6.0.14"},"axm_dynamic":{},"created_at":1793322529322,"pm_id":0,"restart_time":174,"unstable_restarts":0,"version":"1.0.0","node_version":"18.20.8","prev_restart_delay":0,"exit_code":0},"pm_id":0,"monit":{"memory":302288896,"cpu":0.4}},{"pid":821168,"name":"fundafrique-frontend","pm2_env":{"kill_retry_time":100,"windowsHide":true,"username":"root","treekill":true,"automation":true,"pmx":true,"instance_var":"NODE_APP_INSTANCE","watch":false,"autorestart":true,"autostart":true,"vizion":true,"merge_logs":true,"env":{"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"212.227.212.33 41638 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"352608","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"212.227.212.33 41638 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/usr/local/bin/pm2","OLDPWD":"/root","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","fundafrique-frontend":{},"unique_id":"cb1aaa84-c745-4eff-892a-dbc51148ee79"},"args":["start"],"namespace":"default","filter_env":[],"name":"fundafrique-frontend","node_args":[],"pm_exec_path":"/root/.nvm/versions/node/v18.20.8/bin/npm","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","exec_interpreter":"/root/.nvm/versions/node/v18.20.8/bin/node","exec_mode":"fork_mode","instances":1,"pm_out_log_path":"/root/.pm2/logs/fundafrique-frontend-out.log","pm_err_log_path":"/root/.pm2/logs/fundafrique-frontend-error.log","pm_pid_path":"/root/.pm2/pids/fundafrique-frontend-1.pid","km_link":false,"vizion_running":false,"NODE_APP_INSTANCE":0,"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"212.227.212.33 41638 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"352608","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"212.227.212.33 41638 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/usr/local/bin/pm2","OLDPWD":"/root","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","unique_id":"cb1aaa84-c745-4eff-892a-dbc51148ee79","status":"online","pm_uptime":1793297911366,"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"axm_monitor":{"Used Heap Size":{"value":"13.95","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":87.97,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"15.86","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.06","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.32","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"fundafrique-frontend","module_version":"6.0.14"},"axm_dynamic":{},"created_at":1793297911177,"pm_id":1,"restart_time":50,"unstable_restarts":0,"version":"0.39.0","node_version":"18.20.8","prev_restart_delay":0,"exit_code":0},"pm_id":1,"monit":{"memory":38141952,"cpu":0.3}},{"pid":3269585,"name":"worker-recalculation","pm2_env":{"exit_code":0,"filter_env":[],"prev_restart_delay":0,"node_version":"18.20.8","version":"1.0.0","unstable_restarts":0,"restart_time":3,"pm_id":2,"created_at":1789179159768,"axm_dynamic":{},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"worker-recalculation","module_version":"6.0.14"},"axm_monitor":{"Used Heap Size":{"value":"12.36","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":65.53,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"18.86","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.15","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.46","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"pm_uptime":1789179161501,"status":"online","unique_id":"aa04a894-7dee-498b-82e4-7b766715173a","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"recalc-1","WORKER_LOCK_TIMEOUT":300000,"WORKER_POLL_INTERVAL":10000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-recalculation":"{}","NODE_APP_INSTANCE":0,"vizion_running":false,"km_link":false,"pm_pid_path":"/root/.pm2/pids/worker-recalculation-2.pid","pm_err_log_path":"/root/.pm2/logs/worker-recalculation-error.log","pm_out_log_path":"/root/.pm2/logs/worker-recalculation-out.log","instances":1,"exec_mode":"fork_mode","exec_interpreter":"node","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/src/workers/worker-recalculation.js","node_args":[],"name":"worker-recalculation","env":{"unique_id":"aa04a894-7dee-498b-82e4-7b766715173a","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"recalc-1","WORKER_LOCK_TIMEOUT":300000,"WORKER_POLL_INTERVAL":10000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-recalculation":"{}"},"restart_delay":5000,"merge_logs":true,"vizion":true,"autostart":true,"autorestart":true,"max_restarts":10,"instance_var":"NODE_APP_INSTANCE","pmx":true,"automation":true,"treekill":true,"username":"root","windowsHide":true,"kill_retry_time":100,"namespace":"default"},"pm_id":2,"monit":{"memory":35905536,"cpu":0.3}},{"pid":3269605,"name":"worker-data-import","pm2_env":{"exit_code":0,"filter_env":[],"prev_restart_delay":0,"node_version":"18.20.8","version":"1.0.0","unstable_restarts":0,"restart_time":3,"pm_id":3,"created_at":1789179161729,"axm_dynamic":{},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"worker-data-import","module_version":"6.0.14"},"axm_monitor":{"Used Heap Size":{"value":"11.26","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":59.7,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"18.86","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.04","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.33","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"pm_uptime":1789179163466,"status":"online","unique_id":"bfea68c1-1cef-4efe-87f5-9aba7ad122b1","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"import-1","IMPORT_POLL_INTERVAL":30000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-data-import":"{}","NODE_APP_INSTANCE":0,"vizion_running":false,"km_link":false,"pm_pid_path":"/root/.pm2/pids/worker-data-import-3.pid","pm_err_log_path":"/root/.pm2/logs/worker-data-import-error.log","pm_out_log_path":"/root/.pm2/logs/worker-data-import-out.log","instances":1,"exec_mode":"fork_mode","exec_interpreter":"node","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/src/workers/worker-data-import.js","node_args":[],"name":"worker-data-import","env":{"unique_id":"bfea68c1-1cef-4efe-87f5-9aba7ad122b1","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"import-1","IMPORT_POLL_INTERVAL":30000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-data-import":"{}"},"restart_delay":5000,"merge_logs":true,"vizion":true,"autostart":true,"autorestart":true,"max_restarts":10,"instance_var":"NODE_APP_INSTANCE","pmx":true,"automation":true,"treekill":true,"username":"root","windowsHide":true,"kill_retry_time":100,"namespace":"default"},"pm_id":3,"monit":{"memory":34586624,"cpu":0.3}}]
+[{"pid":1198895,"name":"api-monolith","pm2_env":{"kill_retry_time":100,"windowsHide":true,"username":"root","treekill":true,"automation":true,"pmx":true,"instance_var":"NODE_APP_INSTANCE","watch":false,"autorestart":true,"autostart":true,"vizion":true,"merge_logs":true,"env":{"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 65128 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"198992","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 65128 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","api-monolith":{},"unique_id":"93da940b-463a-4b50-8b7c-aed399ed76ee"},"args":["--port","3005"],"namespace":"default","filter_env":[],"name":"api-monolith","node_args":[],"pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/app.js","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","exec_interpreter":"/root/.nvm/versions/node/v18.20.8/bin/node","exec_mode":"fork_mode","instances":1,"pm_out_log_path":"/root/.pm2/logs/api-monolith-out.log","pm_err_log_path":"/root/.pm2/logs/api-monolith-error.log","pm_pid_path":"/root/.pm2/pids/api-monolith-0.pid","km_link":false,"vizion_running":false,"NODE_APP_INSTANCE":0,"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 65128 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"198992","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 65128 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","unique_id":"93da940b-463a-4b50-8b7c-aed399ed76ee","status":"online","pm_uptime":1793322529446,"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"axm_monitor":{"Used Heap Size":{"value":"134.61","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":94.61,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"142.29","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.16","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.38","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":10,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true},"HTTP":{"value":0,"type":"internal/http/builtin/reqs","unit":"req/min","historic":true},"HTTP P95 Latency":{"value":763.749999999998,"type":"internal/http/builtin/latency/p95","unit":"ms","historic":true},"HTTP Mean Latency":{"value":0,"type":"internal/http/builtin/latency/p50","unit":"ms","historic":true}},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"api-monolith","module_version":"6.0.14"},"axm_dynamic":{},"created_at":1793322529322,"pm_id":0,"restart_time":174,"unstable_restarts":0,"version":"1.0.0","node_version":"18.20.8","prev_restart_delay":0,"exit_code":0},"pm_id":0,"monit":{"memory":326598656,"cpu":0.4}},{"pid":821168,"name":"fundafrique-frontend","pm2_env":{"kill_retry_time":100,"windowsHide":true,"username":"root","treekill":true,"automation":true,"pmx":true,"instance_var":"NODE_APP_INSTANCE","watch":false,"autorestart":true,"autostart":true,"vizion":true,"merge_logs":true,"env":{"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"212.227.212.33 41638 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"352608","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"212.227.212.33 41638 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/usr/local/bin/pm2","OLDPWD":"/root","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","fundafrique-frontend":{},"unique_id":"cb1aaa84-c745-4eff-892a-dbc51148ee79"},"args":["start"],"namespace":"default","filter_env":[],"name":"fundafrique-frontend","node_args":[],"pm_exec_path":"/root/.nvm/versions/node/v18.20.8/bin/npm","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","exec_interpreter":"/root/.nvm/versions/node/v18.20.8/bin/node","exec_mode":"fork_mode","instances":1,"pm_out_log_path":"/root/.pm2/logs/fundafrique-frontend-out.log","pm_err_log_path":"/root/.pm2/logs/fundafrique-frontend-error.log","pm_pid_path":"/root/.pm2/pids/fundafrique-frontend-1.pid","km_link":false,"vizion_running":false,"NODE_APP_INSTANCE":0,"SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/frontend","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"212.227.212.33 41638 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"352608","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"212.227.212.33 41638 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/usr/local/bin/pm2","OLDPWD":"/root","PM2_USAGE":"CLI","PM2_HOME":"/root/.pm2","unique_id":"cb1aaa84-c745-4eff-892a-dbc51148ee79","status":"online","pm_uptime":1793297911366,"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"axm_monitor":{"Used Heap Size":{"value":"9.52","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":65.17,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"14.61","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.13","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.46","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"fundafrique-frontend","module_version":"6.0.14"},"axm_dynamic":{},"created_at":1793297911177,"pm_id":1,"restart_time":50,"unstable_restarts":0,"version":"0.39.0","node_version":"18.20.8","prev_restart_delay":0,"exit_code":0},"pm_id":1,"monit":{"memory":37076992,"cpu":0.2}},{"pid":3269585,"name":"worker-recalculation","pm2_env":{"exit_code":0,"filter_env":[],"prev_restart_delay":0,"node_version":"18.20.8","version":"1.0.0","unstable_restarts":0,"restart_time":3,"pm_id":2,"created_at":1789179159768,"axm_dynamic":{},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"worker-recalculation","module_version":"6.0.14"},"axm_monitor":{"Used Heap Size":{"value":"11.84","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":63.6,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"18.61","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.13","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.45","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"pm_uptime":1789179161501,"status":"online","unique_id":"aa04a894-7dee-498b-82e4-7b766715173a","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"recalc-1","WORKER_LOCK_TIMEOUT":300000,"WORKER_POLL_INTERVAL":10000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-recalculation":"{}","NODE_APP_INSTANCE":0,"vizion_running":false,"km_link":false,"pm_pid_path":"/root/.pm2/pids/worker-recalculation-2.pid","pm_err_log_path":"/root/.pm2/logs/worker-recalculation-error.log","pm_out_log_path":"/root/.pm2/logs/worker-recalculation-out.log","instances":1,"exec_mode":"fork_mode","exec_interpreter":"node","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/src/workers/worker-recalculation.js","node_args":[],"name":"worker-recalculation","env":{"unique_id":"aa04a894-7dee-498b-82e4-7b766715173a","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"recalc-1","WORKER_LOCK_TIMEOUT":300000,"WORKER_POLL_INTERVAL":10000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-recalculation":"{}"},"restart_delay":5000,"merge_logs":true,"vizion":true,"autostart":true,"autorestart":true,"max_restarts":10,"instance_var":"NODE_APP_INSTANCE","pmx":true,"automation":true,"treekill":true,"username":"root","windowsHide":true,"kill_retry_time":100,"namespace":"default"},"pm_id":2,"monit":{"memory":34717696,"cpu":0.4}},{"pid":3269605,"name":"worker-data-import","pm2_env":{"exit_code":0,"filter_env":[],"prev_restart_delay":0,"node_version":"18.20.8","version":"1.0.0","unstable_restarts":0,"restart_time":3,"pm_id":3,"created_at":1789179161729,"axm_dynamic":{},"axm_options":{"error":true,"heapdump":true,"feature.profiler.heapsnapshot":false,"feature.profiler.heapsampling":true,"feature.profiler.cpu_js":true,"latency":true,"catchExceptions":true,"profiling":true,"metrics":{"http":true,"runtime":true,"eventLoop":true,"network":false,"v8":true},"standalone":false,"module_conf":{},"apm":{"version":"6.1.0","type":"node"},"module_name":"worker-data-import","module_version":"6.0.14"},"axm_monitor":{"Used Heap Size":{"value":"13.09","type":"internal/v8/heap/used","unit":"MiB","historic":true},"Heap Usage":{"value":69.39,"type":"internal/v8/heap/usage","unit":"%","historic":true},"Heap Size":{"value":"18.86","type":"internal/v8/heap/total","unit":"MiB","historic":true},"Event Loop Latency p95":{"value":"1.04","type":"internal/libuv/latency/p95","unit":"ms","historic":true},"Event Loop Latency":{"value":"0.35","type":"internal/libuv/latency/p50","unit":"ms","historic":true},"Active handles":{"value":5,"type":"internal/libuv/handles","historic":true},"Active requests":{"value":0,"type":"internal/libuv/requests","historic":true}},"axm_actions":[{"action_name":"km:heapdump","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:start","action_type":"internal","arity":2},{"action_name":"km:cpu:profiling:stop","action_type":"internal","arity":1},{"action_name":"km:heap:sampling:start","action_type":"internal","arity":2},{"action_name":"km:heap:sampling:stop","action_type":"internal","arity":1}],"pm_uptime":1789179163466,"status":"online","unique_id":"bfea68c1-1cef-4efe-87f5-9aba7ad122b1","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"import-1","IMPORT_POLL_INTERVAL":30000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-data-import":"{}","NODE_APP_INSTANCE":0,"vizion_running":false,"km_link":false,"pm_pid_path":"/root/.pm2/pids/worker-data-import-3.pid","pm_err_log_path":"/root/.pm2/logs/worker-data-import-error.log","pm_out_log_path":"/root/.pm2/logs/worker-data-import-out.log","instances":1,"exec_mode":"fork_mode","exec_interpreter":"node","pm_cwd":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api","pm_exec_path":"/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/src/workers/worker-data-import.js","node_args":[],"name":"worker-data-import","env":{"unique_id":"bfea68c1-1cef-4efe-87f5-9aba7ad122b1","SHELL":"/bin/bash","NVM_INC":"/root/.nvm/versions/node/v18.20.8/include/node","PWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","LOGNAME":"root","XDG_SESSION_TYPE":"tty","MOTD_SHOWN":"pam","HOME":"/root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:","SSH_CONNECTION":"78.193.250.55 60918 217.160.249.254 22","NVM_DIR":"/root/.nvm","LESSCLOSE":"/usr/bin/lesspipe %s %s","XDG_SESSION_CLASS":"user","TERM":"xterm-256color","LESSOPEN":"| /usr/bin/lesspipe %s","USER":"root","SHLVL":"1","NVM_CD_FLAGS":"","XDG_SESSION_ID":"22402","XDG_RUNTIME_DIR":"/run/user/0","SSH_CLIENT":"78.193.250.55 60918 22","XDG_DATA_DIRS":"/usr/local/share:/usr/share:/var/lib/snapd/desktop","PATH":"/root/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin","DOCKER_API_VERSION":"1.43","DBUS_SESSION_BUS_ADDRESS":"unix:path=/run/user/0/bus","NVM_BIN":"/root/.nvm/versions/node/v18.20.8/bin","SSH_TTY":"/dev/pts/0","_":"/root/.nvm/versions/node/v18.20.8/bin/pm2","OLDPWD":"/opt/apps/brvmchain/BRVMCHAINSOLUTION","PM2_USAGE":"CLI","PM2_JSON_PROCESSING":"true","WORKER_ID":"import-1","IMPORT_POLL_INTERVAL":30000,"NODE_ENV":"production","PM2_HOME":"/root/.pm2","worker-data-import":"{}"},"restart_delay":5000,"merge_logs":true,"vizion":true,"autostart":true,"autorestart":true,"max_restarts":10,"instance_var":"NODE_APP_INSTANCE","pmx":true,"automation":true,"treekill":true,"username":"root","windowsHide":true,"kill_retry_time":100,"namespace":"default"},"pm_id":3,"monit":{"memory":34410496,"cpu":0.4}}]
 
   git API
-    5b9fc2d0f chore(governance): certify all current Markdown [skip ci]
-6fe91f832 chore(governance): certify all current Markdown [skip ci]
-809290843 chore(governance): certify all current Markdown [skip ci]
-2901ec389 chore(diag): etat de production verifie 2026-12-04 14:48 UTC [skip ci]
-56492d401 chore(governance): certify all current Markdown [skip ci]
+    b6a6694ab chore(governance): certify all current Markdown [skip ci]
+c0ad13924 chore(governance): certify all current Markdown [skip ci]
+81a05554f chore(governance): certify all current Markdown [skip ci]
+608464f5a chore(diag): etat de production verifie 2026-12-05 15:38 UTC [skip ci]
+5b9fc2d0f chore(governance): certify all current Markdown [skip ci]
 
   git frontend
     add4a5d feat(auth): etape 1/2 — jeton sur reject-user et renew-api-key
@@ -2718,14 +2720,14 @@ a2c0540 feat(auth): etape 1/2 — envoyer le jeton sur activate-user et generate
     10                              {"id_indice":"Tunindex","nom_indice":"Tunindex","nb_entrees":6996,"date_min":"2000-01-03T00:00:0
 
   performances
-    0                               {"tbl":"performences","cnt":105505,"nb_fonds":1263}
+    0                               {"tbl":"performences","cnt":105563,"nb_fonds":1263}
     1                               {"tbl":"performences_eurs","cnt":61306,"nb_fonds":1261}
     2                               {"tbl":"performences_usds","cnt":61539,"nb_fonds":1261}
 
   tables : 13 | les 10 plus volumineuses
-    valorisations                            1067288
+    valorisations                            1067318
     devisedechanges                           133802
-    performences                              105505
+    performences                              105563
     performences_usds                          61539
     performences_eurs                          61306
     indice_references                          41286
@@ -2737,12 +2739,12 @@ a2c0540 feat(auth): etape 1/2 — envoyer le jeton sur activate-user et generate
   autres cles presentes : devisedechanges_stats, valorisations_indref_coverage, routes_test, fonds_par_pays
 
 ## 3. LA COPIE DU DEPOT — FALLBACK HISTORIQUE, PAS L ETAT COURANT
-  generated_at : 2026-08-02T14:00:01.894Z  — 126 jours
+  generated_at : 2026-08-02T14:00:01.894Z  — 127 jours
   Elle n est plus rafraichie ni commitee depuis S2 : c est le remede de
   GOV-006, ou les commits automatiques du serveur venaient de ce snapshot.
   Elle garde une valeur d ARCHIVE. Ne jamais la citer comme l etat du jour.
 
-  ecart entre les deux : 126 jours.
+  ecart entre les deux : 127 jours.
   C est exactement la quantite d erreur qu une session commettait en
   suivant l ancienne regle a la lettre.
 
@@ -2751,7 +2753,7 @@ a2c0540 feat(auth): etape 1/2 — envoyer le jeton sur activate-user et generate
 ########## scripts/diag/ondemand/diag_ruptures_restantes.js ##########
 
 === RUPTURES D ECHELLE RESTANTES — toutes dates confondues ===
-Mesure le 2026-12-06 15:32:23 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:58:23 UTC — LECTURE SEULE
 Critere : saut d un facteur >= 10 par rapport a la VL precedente du meme fonds
 
 TOTAL : 159 ligne(s) sur 70 fonds
@@ -2856,7 +2858,7 @@ TOTAL : 159 ligne(s) sur 70 fonds
 
 ########## scripts/diag/ondemand/diag_sitemap_854_vs_1260.js ##########
 === SITEMAP : 854 FONDS SERVIS CONTRE 1 260 ATTENDUS — LECTURE SEULE ===
-horodatage : 2026-12-06T15:32:59.943Z
+horodatage : 2026-12-07T18:58:57.061Z
 Requetes GET uniquement. Aucune mutation.
 
 --- A. /api/searchFunds vu depuis S2 ---
@@ -2879,7 +2881,7 @@ LECTURE SEULE : aucune ecriture effectuee.
 
 ########## scripts/diag/ondemand/diag_source_masi.js ##########
 === SOURCE MASI — POURQUOI LE SCRAPING ECHOUE ===
-Mesure le 2026-12-06 15:33:00 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:58:57 UTC — LECTURE SEULE
 URL : https://medias24.com/content/api?method=getMasiHistory&periode=1m&format=json
 
 ## A. Client HTTPS de Node — celui que `scrapeMASI` utilise aujourd hui
@@ -2899,7 +2901,7 @@ URL : https://medias24.com/content/api?method=getMasiHistory&periode=1m&format=j
 
 ########## scripts/diag/ondemand/diag_source_monia.js ##########
 === MONIA — ENJEU REEL ET ACCES A LA SOURCE ===
-Mesure le 2026-12-06 15:33:00 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:58:57 UTC — LECTURE SEULE
 
 ## A. Qui se refere a MONIA ?
 
@@ -2913,17 +2915,17 @@ Mesure le 2026-12-06 15:33:00 UTC — LECTURE SEULE
 
   page EN (voie principale)
     https://www.bkam.ma/en/Markets/Key-indicators/Money-market/Monia-index-moroccan-overnight-index-average
-    HTTP 403 | 919 o | ip 3.160.39.72
+    HTTP 403 | 919 o | ip 3.160.39.78
     page de blocage : OUI
 
   page FR (voie secondaire)
     https://www.bkam.ma/Marche-monetaire/Taux-du-marche-interbancaire-MONIA
-    HTTP 403 | 919 o | ip 3.160.39.56
+    HTTP 403 | 919 o | ip 3.160.39.38
     page de blocage : OUI
 
   racine bkam.ma
     https://www.bkam.ma/
-    HTTP 403 | 919 o | ip 3.160.39.56
+    HTTP 403 | 919 o | ip 3.160.39.72
     page de blocage : OUI
 
 ## D. Conclusion a tirer, et celle a ne pas tirer
@@ -2937,11 +2939,11 @@ Mesure le 2026-12-06 15:33:00 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_sources_masi_alternatives.js ##########
 === SOURCES MASI ALTERNATIVES — CE QUI REPOND DEPUIS S2 ===
-Mesure le 2026-12-06 15:33:05 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:59:01 UTC — LECTURE SEULE
 
 ## African Markets — page indices
   https://www.african-markets.com/en/stock-markets/bvc/indices
-  reponse : HTTP 200 | text/html | 3128 o | ip 172.67.205.222
+  reponse : HTTP 200 | text/html | 3128 o | ip 104.21.42.129
       → interstitielle Cloudflare : inutilisable par script
 
 ## African Markets — donnees de marche
@@ -2951,16 +2953,16 @@ Mesure le 2026-12-06 15:33:05 UTC — LECTURE SEULE
 
 ## FT — historique MASI:CAS
   https://markets.ft.com/data/indices/tearsheet/historical?s=MASI:CAS
-  reponse : HTTP 200 | text/html | 80259 o | ip 209.234.238.17
-      → candidats « MASI + nombre > 1000 » : 16,735.88 (→ 16735.88)
+  reponse : HTTP 200 | text/html | 80624 o | ip 209.234.238.16
+      → candidats « MASI + nombre > 1000 » : 16,647.14 (→ 16647.14)
       → serie datee : aucune date reperable — source inutilisable telle quelle
       → ce que la page dit autour du mot MASI :
           « ALL SHARES INDEX, MASI:CAS Historical Prices - FT.com Subscribe Sign In Menu Search Financial Times myFT if you don't need to support both core and enhanced --> Search »
-          « Indices ALL SHARES INDEX + Add to watchlist + Add an alert MASI:CAS ALL SHARES INDEX Actions Add to watchlist Add an alert Price (MAD) 16,735.88 Today's Change 86.91 / 0.52% Shares traded -- 1 Year change -8.9 »
+          « Indices ALL SHARES INDEX + Add to watchlist + Add an alert MASI:CAS ALL SHARES INDEX Actions Add to watchlist Add an alert Price (MAD) 16,647.14 Today's Change -88.74 / -0.53% Shares traded -- 1 Year change -9 »
 
 ## WSJ — historique MASI
   https://www.wsj.com/market-data/quotes/index/MA/MASI/historical-prices
-  reponse : HTTP 401 | text/html | 767 o | ip 18.66.2.24
+  reponse : HTTP 401 | text/html | 767 o | ip 18.66.2.68
       → candidats « MASI + nombre > 1000 » : aucun
       → serie datee : aucune date reperable — source inutilisable telle quelle
 
@@ -2984,12 +2986,12 @@ date de VL a une date d indice a +/- 7 jours.
 
 ########## scripts/diag/ondemand/diag_sovereign_bond_fige.js ##########
 === Sovereign_bond_index : 6 243 VL, UN INDICE FIGE DEPUIS 2023 ===
-Mesure le 2026-12-06 15:33:06 UTC — LECTURE SEULE
+Mesure le 2026-12-07 18:59:02 UTC — LECTURE SEULE
 
 ## 1. CES VL SONT-ELLES ANCIENNES OU RECENTES ?
-  6243 VL | de 2011-05-25 a 2018-02-20 | la plus recente a 3212 jours
+  6243 VL | de 2011-05-25 a 2018-02-20 | la plus recente a 3213 jours
   2011:567  2012:976  2013:955  2014:920  2015:904  2016:912  2017:884  2018:125
-  → les VL concernees ont elles-memes 3212 jours. Un indice fige sur des
+  → les VL concernees ont elles-memes 3213 jours. Un indice fige sur des
     donnees anciennes ne trompe personne AUJOURD HUI : la gravite est
     historique, pas courante. A traiter, mais pas en urgence.
 
@@ -3008,11 +3010,10 @@ Mesure le 2026-12-06 15:33:06 UTC — LECTURE SEULE
 
 ## 4. EXISTE-T-IL UN INDICE VIVANT POUR LES MEMES PAYS ?
   pays concernes : (aucun)
-  indices vivants (moins de 30 jours) : 4
-    MASI                                   6978 valeurs  2026-12-04
-    BRVM Composite                         6994 valeurs  2026-12-04
-    NSE All Share                          7019 valeurs  2026-12-03
-    Tunindex                               6996 valeurs  2026-11-06
+  indices vivants (moins de 30 jours) : 3
+    BRVM Composite                         6995 valeurs  2026-12-07
+    MASI                                   6979 valeurs  2026-12-07
+    NSE All Share                          7020 valeurs  2026-12-04
 
   NE JAMAIS INVENTER UN BENCHMARK. Si aucun indice vivant ne correspond au
   pays ET a la categorie de ces fonds, la reponse honnete est de RETIRER la
@@ -3084,13 +3085,16 @@ Mode: DRY-RUN
 
 ########## scripts/diag/ondemand/diag_vl_detachees_rattachables.js ##########
 === LES VL DETACHEES SONT-ELLES RECUPERABLES ? ===
-Mesure le 2026-12-06 15:38:47 UTC — LECTURE SEULE
+Mesure le 2026-12-07 19:04:41 UTC — LECTURE SEULE
 
 ## A. CELLES QUI PORTENT UN `fund_id` VERS UN FONDS DISPARU
   21698 ligne(s), reparties sur 17 identifiant(s) de fonds disparus.
 
   Les 10 identifiants les plus charges :
    fund_id      VL  periode
+      1422    1548  2011-05-25 → 2018-02-20
+      1439    1548  2011-05-25 → 2018-02-20
+      1423    1548  2011-05-25 → 2018-02-20
       1424    1548  2011-05-25 → 2018-02-20
       1443    1548  2011-05-25 → 2018-02-20
       1425    1548  2011-05-25 → 2018-02-20
@@ -3098,9 +3102,6 @@ Mesure le 2026-12-06 15:38:47 UTC — LECTURE SEULE
       1430    1548  2011-05-25 → 2018-02-20
       1419    1548  2011-05-25 → 2018-02-20
       1421    1548  2011-05-25 → 2018-02-20
-      1438    1548  2011-05-25 → 2018-02-20
-      1422    1548  2011-05-25 → 2018-02-20
-      1439    1548  2011-05-25 → 2018-02-20
 
   CES IDENTIFIANTS LAISSENT-ILS UNE TRACE NOMMEE AILLEURS ?
   performences             0 identifiant(s) retrouve(s) | nom disponible dans `fond`
@@ -3142,7 +3143,7 @@ Mesure le 2026-12-06 15:38:47 UTC — LECTURE SEULE
 ## CE QUE COUTE L INACTION
   Aucun chiffre affiche a l utilisateur n est faux : toute requete joignant
   `fond_investissements` exclut ces lignes.
-  Mais tout COUNT(*) brut les inclut. La table annonce 1067288 VL ;
+  Mais tout COUNT(*) brut les inclut. La table annonce 1067444 VL ;
   39785 ne se rattachent a rien, soit 3.73 %.
   Tout document du projet citant une volumetrie les compte sans le dire —
   y compris `PRODUCTION_STATE.json` et `ROADMAP.md`.
@@ -3151,10 +3152,10 @@ Mesure le 2026-12-06 15:38:47 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_vl_sans_fonds.js ##########
 === VALORISATIONS RATTACHEES A AUCUN FONDS ===
-Mesure le 2026-12-06 15:38:50 UTC — LECTURE SEULE
+Mesure le 2026-12-07 19:04:44 UTC — LECTURE SEULE
 
 ## 1. COMBIEN, ET DE QUELLE FORME ?
-  total valorisations          : 1067288
+  total valorisations          : 1067444
   fund_id IS NULL              : 18087 (1.69 %)
   fund_id vers un fonds absent : 21698
   Les deux formes sont distinctes : la premiere n a jamais eu de fonds,
@@ -3197,7 +3198,7 @@ Mesure le 2026-12-06 15:38:50 UTC — LECTURE SEULE
 ## 5. FAUSSENT-ELLES UN CHIFFRE AFFICHE ?
   Toute requete joignant `fond_investissements` les exclut d office :
   elles sont donc absentes des fiches, performances et classements.
-  Elles ne pesent que sur un COUNT(*) brut : 18087/1067288 = 1.69 %.
+  Elles ne pesent que sur un COUNT(*) brut : 18087/1067444 = 1.69 %.
   → impact affichage NUL, impact sur les comptes de pilotage REEL.
   Gravite : faible pour l utilisateur, mais tout chiffre de volumetrie
   cite dans un document les inclut sans le dire.
@@ -3223,7 +3224,7 @@ Mesure le 2026-12-06 15:38:50 UTC — LECTURE SEULE
 
 ########## scripts/diag/ondemand/diag_w1_benchmark_lookahead_scope.js ##########
 === W1 BENCHMARK LOOK-AHEAD — HIGH CONFIDENCE SCOPE ===
-Mesure le 2026-12-06T15:39:18.202Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:08.360Z — LECTURE SEULE
 
 ## A. Scope par pays
   pays   rows  distinct_funds  distinct_vl_dates  min_vl_date  max_vl_date
@@ -3257,7 +3258,7 @@ VERDICT=W1_BENCHMARK_LOOKAHEAD_SCOPE_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_foundations.js ##########
 === W1 FOUNDATIONS — LIVE SCHEMA / RELATIONSHIPS / PROVENANCE ===
-Mesure le 2026-12-06T15:39:20.407Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:10.238Z — LECTURE SEULE
 
 ## A. Tables canoniques / referentielles presentes
   table                      present  approx_rows
@@ -3266,8 +3267,8 @@ Mesure le 2026-12-06T15:39:20.407Z — LECTURE SEULE
   societes                   YES      158        
   documents                  YES      5          
   personnel_sgs              YES      5          
-  valorisations              YES      1076005    
-  indice_references          YES      40731      
+  valorisations              YES      1076142    
+  indice_references          YES      40734      
   devisedechanges            YES      130848     
   ref_asset_classes          YES      4          
   ref_geo_zones              YES      29         
@@ -3320,13 +3321,13 @@ Mesure le 2026-12-06T15:39:20.407Z — LECTURE SEULE
 Global:
   total    with_currency  with_price_type  with_source  with_report_date  with_quality  with_batch
   -------  -------------  ---------------  -----------  ----------------  ------------  ----------
-  1067288  68891          68442            68442        68442             76269         52148     
+  1067444  68921          68442            68442        68442             76299         52178     
 Par pays:
   pays     total   with_currency  with_price_type  with_source  with_quality
   -------  ------  -------------  ---------------  -----------  ------------
   MAROC    581619  0              0                0            0           
-  TUNISIE  316377  0              0                0            0           
-  NIGERIA  78297   68891          68442            68442        76269       
+  TUNISIE  316503  0              0                0            0           
+  NIGERIA  78327   68921          68442            68442        76299       
   UEMOA    49076   0              0                0            0           
   CEMAC    2134    0              0                0            0           
 
@@ -3342,7 +3343,7 @@ Par pays:
 ## H. Indices / FX — bornes temporelles
   authority          rows_count  series_count  min_date                                                        max_date                                                      
   -----------------  ----------  ------------  --------------------------------------------------------------  --------------------------------------------------------------
-  indice_references  41286       9             Mon Jan 03 2000 00:00:00 GMT+0000 (Coordinated Universal Time)  Fri Dec 04 2026 00:00:00 GMT+0000 (Coordinated Universal Time)
+  indice_references  41289       9             Mon Jan 03 2000 00:00:00 GMT+0000 (Coordinated Universal Time)  Mon Dec 07 2026 00:00:00 GMT+0000 (Coordinated Universal Time)
   devisedechanges    133802      21            Mon Jan 03 2000 00:00:00 GMT+0000 (Coordinated Universal Time)  Fri Dec 04 2026 00:00:00 GMT+0000 (Coordinated Universal Time)
 
 ## I. Colonnes documents — capacité de provenance documentaire
@@ -3352,7 +3353,7 @@ VERDICT=W1_FOUNDATION_SCHEMA_OBSERVED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_identity_gaps.js ##########
 === W1 FUND / MANAGER IDENTITY GAPS ===
-Mesure le 2026-12-06T15:39:32.145Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:21.540Z — LECTURE SEULE
 
 ## A. Completude par pays
   pays     total  active  missing_isin  missing_societe_id  missing_manager_text  text_without_id
@@ -3385,7 +3386,7 @@ VERDICT=W1_IDENTITY_GAPS_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_manager_alias_candidates.js ##########
 === W1 MANAGER ALIAS CANDIDATES — READ ONLY ===
-Mesure le 2026-12-06T15:39:32.330Z
+Mesure le 2026-12-07T19:05:21.707Z
 
 ## A. Classification des labels
   classification         count
@@ -3424,44 +3425,44 @@ VERDICT=W1_MANAGER_ALIAS_CANDIDATES_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_nigeria_transport_readiness.js ##########
 === W1 NIGERIA METADATA TRANSPORT READINESS ===
-Mesure le 2026-12-06T15:39:32.427Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:21.820Z — LECTURE SEULE
 CSV_PRESENT=YES
-CSV_SIZE_BYTES=13481568
-CSV_MTIME=2026-11-30T10:00:39.337Z
+CSV_SIZE_BYTES=13792774
+CSV_MTIME=2026-12-07T10:00:40.636Z
 
 ## A. Colonnes attendues dans le CSV courant
   column                  present  nonempty_rows  coverage
   ----------------------  -------  -------------  --------
-  valuation_date          YES      10236          100.0%  
-  fund_name_clean         YES      10236          100.0%  
-  vl_price                YES      10236          100.0%  
-  currency_code           YES      10236          100.0%  
-  vl_price_source         YES      10236          100.0%  
-  source_url              YES      10236          100.0%  
+  valuation_date          YES      10470          100.0%  
+  fund_name_clean         YES      10470          100.0%  
+  vl_price                YES      10470          100.0%  
+  currency_code           YES      10470          100.0%  
+  vl_price_source         YES      10470          100.0%  
+  source_url              YES      10470          100.0%  
   source_file             YES      0              0.0%    
-  source_title            YES      10236          100.0%  
-  source_page_url         YES      10236          100.0%  
-  source_year_page        YES      10236          100.0%  
-  sheet_name              YES      10236          100.0%  
-  source_row_number       YES      10236          100.0%  
-  vl_currency_code        YES      10236          100.0%  
-  vl_currency_source      YES      10236          100.0%  
-  vl_currency_confidence  YES      10236          100.0%  
+  source_title            YES      10470          100.0%  
+  source_page_url         YES      10470          100.0%  
+  source_year_page        YES      10470          100.0%  
+  sheet_name              YES      10470          100.0%  
+  source_row_number       YES      10470          100.0%  
+  vl_currency_code        YES      10470          100.0%  
+  vl_currency_source      YES      10470          100.0%  
+  vl_currency_confidence  YES      10470          100.0%  
 
 ## B. vl_price_source brut
   value                 count
   --------------------  -----
-  offer_price_fallback  10236
+  offer_price_fallback  10470
 
 ## C. Mapping possible vers vl_contract PRICE_TYPES
   price_type  count
   ----------  -----
-  OFFER       10236
+  OFFER       10470
 
 ## D. Transportabilite
   total_rows  basic_importable  source_url_plus_price_type  currency_source_price  source_url_plus_price_pct  full_contract_core_pct
   ----------  ----------------  --------------------------  ---------------------  -------------------------  ----------------------
-  10236       10236             10236                       10236                  100.0%                     100.0%                
+  10470       10470             10470                       10470                  100.0%                     100.0%                
 
 REPORT_DATE_HEADER=NO
 SEC_DOCUMENT_ID_HEADER=NO
@@ -3470,37 +3471,37 @@ VERDICT=W1_NIGERIA_METADATA_TRANSPORT_READINESS_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_recent_provenance.js ##########
 === W1 RECENT PROVENANCE — CANONICAL VALUATIONS ===
-Mesure le 2026-12-06T15:39:33.035Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:22.442Z — LECTURE SEULE
 
 ## Fenetre 30 jours
   pays     total  currency  price_type  source  report_date  quality  batch 
   -------  -----  --------  ----------  ------  -----------  -------  ------
   MAROC    7224   0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
   TUNISIE  2394   0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
-  UEMOA    571    0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
-  NIGERIA  59     100.0%    0.0%        0.0%    0.0%         100.0%   100.0%
+  UEMOA    551    0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
+  NIGERIA  60     100.0%    0.0%        0.0%    0.0%         100.0%   100.0%
 
 ## Fenetre 90 jours
   pays     total  currency  price_type  source  report_date  quality  batch 
   -------  -----  --------  ----------  ------  -----------  -------  ------
-  MAROC    24029  0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
+  MAROC    23706  0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
   TUNISIE  7554   0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
-  UEMOA    1275   0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
-  NIGERIA  270    100.0%    0.0%        0.0%    0.0%         100.0%   100.0%
+  UEMOA    1246   0.0%      0.0%        0.0%    0.0%         0.0%     0.0%  
+  NIGERIA  300    100.0%    0.0%        0.0%    0.0%         100.0%   100.0%
 
 ## Fenetre 365 jours
   pays     total  currency  price_type  source  report_date  quality  batch
   -------  -----  --------  ----------  ------  -----------  -------  -----
   MAROC    72791  0.0%      0.0%        0.0%    0.0%         0.0%     0.0% 
-  TUNISIE  27246  0.0%      0.0%        0.0%    0.0%         0.0%     0.0% 
-  NIGERIA  7366   98.6%     92.5%       92.5%   92.5%        98.7%    81.6%
+  TUNISIE  27372  0.0%      0.0%        0.0%    0.0%         0.0%     0.0% 
+  NIGERIA  7396   98.6%     92.1%       92.1%   92.1%        98.7%    81.6%
   UEMOA    6117   0.0%      0.0%        0.0%    0.0%         0.0%     0.0% 
 
 ## Nigeria — statuts data_quality par annee de VL
   year  quality      rows_count
   ----  -----------  ----------
   2026  OK           6139      
-  2026  UNQUALIFIED  449       
+  2026  UNQUALIFIED  479       
   2026  (NULL)       84        
   2026  SOURCE_ZERO  16        
   2026  REVIEW       13        
@@ -3579,7 +3580,7 @@ Mesure le 2026-12-06T15:39:33.035Z — LECTURE SEULE
   quality      source_state  price_state      rows_count  min_date    max_date  
   -----------  ------------  ---------------  ----------  ----------  ----------
   OK           WITH_SOURCE   WITH_PRICE_TYPE  1109        Thu Jun 11  Fri Jul 10
-  UNQUALIFIED  NO_SOURCE     NO_PRICE_TYPE    449         Thu Jun 11  Fri Nov 13
+  UNQUALIFIED  NO_SOURCE     NO_PRICE_TYPE    479         Thu Jun 11  Fri Nov 20
   REVIEW       WITH_SOURCE   WITH_PRICE_TYPE  3           Thu Jun 11  Fri Jun 19
   SOURCE_ZERO  WITH_SOURCE   WITH_PRICE_TYPE  1           Fri Jun 26  Fri Jun 26
 
@@ -3587,7 +3588,7 @@ VERDICT=W1_RECENT_PROVENANCE_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_runtime_schema_gate.js ##########
 === W1 RUNTIME SCHEMA GATE ===
-Mesure le 2026-12-06T15:39:35.779Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:25.283Z — LECTURE SEULE
 DB_SYNC_ALTER_TRUE=NO
 DB_SYNC_TRUE=NO
 NODE_ENV=production
@@ -3596,7 +3597,7 @@ VERDICT=W1_RUNTIME_SCHEMA_GATE_OBSERVED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w1_temporal_integrity.js ##########
 === W1 TEMPORAL INTEGRITY — FX / BENCHMARK LOOK-AHEAD ===
-Mesure le 2026-12-06T15:39:35.918Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:25.427Z — LECTURE SEULE
 
 ## A. Bornes des series FX pertinentes
   paire    min_date    max_date    rows_count
@@ -3621,9 +3622,9 @@ Mesure le 2026-12-06T15:39:35.918Z — LECTURE SEULE
 ## C. Benchmark recent — comparaison stored vs latest<=VL vs nearest absolu
   pays     rows   exact  stored_matches_latest_prior  stored_matches_future  future_nearest_candidate  no_series
   -------  -----  -----  ---------------------------  ---------------------  ------------------------  ---------
-  MAROC    19857  17938  17938                        1919                   1919                      0        
+  MAROC    20191  18272  18272                        1919                   1919                      0        
   TUNISIE  6541   5911   6541                         0                      0                         0        
-  UEMOA    1696   1696   1696                         0                      0                         0        
+  UEMOA    1747   1747   1747                         0                      0                         0        
   Nigeria  98     98     98                           0                      0                         0        
   NIGERIA  91     91     91                           0                      0                         0        
 
@@ -3667,38 +3668,38 @@ MODE=READ_ONLY_DELEGATE_NO_DDL_NO_FILE_WRITE_NO_CANONICAL_WRITE
 PYTHON_SCRIPT=/var/www/vhosts/chainsolutions.fr/africafunds.chainsolutions.fr/api/scripts/diag/ondemand/diag_w2_cemac_source_mapping.py
 === W2 CEMAC/BVMAC — SOURCE + FUND MATCH PREFLIGHT ===
 MODE=READ_ONLY_NO_DDL_NO_FILE_WRITE_NO_CANONICAL_WRITE
-INDEX_REFS=844
-LATEST_BOC=2026-12-04
+INDEX_REFS=845
+LATEST_BOC=2026-12-07
 PDF_HTTP_STATUS=200
-PDF_URL=https://www.bvm-ac.org/wp-content/uploads/2026/12/BOC-20261204.pdf
-PDF_BYTES=1251909
-PDF_SHA256=34d73a0138f6d654542026cfe80dbb538e723e98dbaa15ab972683b9b9a30971
+PDF_URL=https://www.bvm-ac.org/wp-content/uploads/2026/12/BOC-20261207.pdf
+PDF_BYTES=3065910
+PDF_SHA256=de85e32123103886ccc127cd3aa1359a3f2c3a2a67c6c6b9fc6ee6b8467c1aa9
 PDF_PAGES=27
 OPCVM_PAGES=10,11,12,13
-PARSED_ROWS=34
+PARSED_ROWS=33
 PARSE_FAILURES=0
-QUALITY_COUNTS={"OK": 28, "SUSPECT_VARIATION": 6}
+QUALITY_COUNTS={"OK": 27, "SUSPECT_VARIATION": 6}
 LIVE_CEMAC_FUNDS=34
 LIVE_CEMAC_ACTIVE_FUNDS=34
 LIVE_CEMAC_MAX_DATEJOUR=2024-12-12
 LIVE_CEMAC_VL_ROWS=2134
 LIVE_CEMAC_LATEST_VL=2024-12-12
-MATCH_COUNTS={"MATCHED_EXACT": 13, "UNMATCHED": 21}
+MATCH_COUNTS={"MATCHED_EXACT": 12, "UNMATCHED": 21}
 FUZZY_ENGINE_AVAILABLE=YES
-MATCHED_ROWS=13
+MATCHED_ROWS=12
 UNMATCHED_OR_AMBIGUOUS_ROWS=21
-UNMATCHED_OR_AMBIGUOUS_SAMPLE=[{"source_name": "FCP AB AVENIR D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1322.27, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "EDC ASSET MANAGEMENT CEMAC ECOBANK CAMEROUN", "management_company": null, "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-03", "current_nav": 1203.83, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP HARVEST DIVERSIFIE D CAPITALISATION", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB CASH M CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 13403.45, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB INVEST O CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12850.77, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP PERFORMANCE O CAPITALISATION", "management_company": "ORABANK GABON", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12050.15, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP CAP OBLIGATIONS O CAPITALISATION", "management_company": "BGFIBANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12922.71, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB DIVERSIFIE D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11484.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA LIQUIDITES M CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 15183.87, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA PATRIMOINE O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16400.74, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA HORIZON O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT CREDIT DU CONGO", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16051.54, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP CRBC PROSPERITE 0 CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 14521.76, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "ASCA ASSET MANAGEMENT CREDIT DU CONGO 0 DISTRIBUTION", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 12086.61, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "BGFIBANK CAMEROUN", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-10-30", "current_nav": 11621.7, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-27", "current_nav": 15658.39, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ESS PREMIUM PERSO", "management_company": "ESS ASSET MANAGEMENT CCA -Bank", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 10593.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 15658.39, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN O CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 130289.55, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN A CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-20", "current_nav": 145871.37, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}]
-MATCHED_SAMPLE=[{"source_name": "FCP ABD KOMO", "management_company": "ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 9619.73, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2653, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-10", "current_nav": 13113.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0}, {"source_name": "FCP HARVEST TRÉSORERIE", "management_company": "HARVEST ASSET MANAGEMENT ECOBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 14363.16, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2673, "confidence": 100.0}, {"source_name": "FCP BGFIBank ATLAS", "management_company": "HARVEST ASSET MANAGEMENT BGFIBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 124238.18, "quality": "SUSPECT_VARIATION", "match_status": "MATCHED_EXACT", "matched_fund_id": 2672, "confidence": 100.0}, {"source_name": "FCP MAKEDA HORIZON", "management_company": "MAKEDA ASSET MANAGEMENT UBA CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 12468.96, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2681, "confidence": 100.0}]
+UNMATCHED_OR_AMBIGUOUS_SAMPLE=[{"source_name": "FCP AB AVENIR D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1322.27, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "ECOBANK CAMEROUN", "management_company": null, "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1204.08, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP HARVEST DIVERSIFIE D CAPITALISATION", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB CASH M CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 13403.45, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB INVEST O CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12850.77, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP PERFORMANCE O CAPITALISATION", "management_company": "ORABANK GABON", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12050.15, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP CAP OBLIGATIONS O CAPITALISATION", "management_company": "BGFIBANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12922.71, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP AB DIVERSIFIE D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11484.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA LIQUIDITES M CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 15183.87, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA PATRIMOINE O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16400.74, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ASCA HORIZON O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT CREDIT DU CONGO", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16051.54, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP CRBC PROSPERITE 0 CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 14521.76, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "ASCA ASSET MANAGEMENT CREDIT DU CONGO 0 DISTRIBUTION", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 12086.61, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "BGFIBANK CAMEROUN", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11694.34, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 15670.58, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCP ESS PREMIUM PERSO", "management_company": "ESS ASSET MANAGEMENT CCA -Bank", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 10611.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 15670.58, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN O CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 130398.43, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN A CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 150491.28, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null}]
+MATCHED_SAMPLE=[{"source_name": "FCP ABD KOMO", "management_company": "ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 9619.73, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2653, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 10611.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 12932.45, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0}, {"source_name": "FCP HARVEST TRÉSORERIE", "management_company": "HARVEST ASSET MANAGEMENT ECOBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 14374.71, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2673, "confidence": 100.0}, {"source_name": "FCP BGFIBank ATLAS", "management_company": "HARVEST ASSET MANAGEMENT BGFIBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 124317.49, "quality": "SUSPECT_VARIATION", "match_status": "MATCHED_EXACT", "matched_fund_id": 2672, "confidence": 100.0}, {"source_name": "FCP MAKEDA HORIZON", "management_company": "MAKEDA ASSET MANAGEMENT UBA CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 12484.14, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2681, "confidence": 100.0}]
 
-DRYRUN_DISPOSITION_COUNTS={"BLOCK_SOURCE_DUPLICATE_SAME_VALUE": 8, "BLOCK_UNMATCHED": 21, "REJECT_QUALITY": 1, "WOULD_INSERT": 4}
-SOURCE_DUPLICATE_KEYS=4
-SOURCE_DUPLICATE_SAME_VALUE_KEYS=4
-SOURCE_DUPLICATE_CONFLICT_KEYS=0
-SOURCE_DUPLICATE_DETAILS=[{"fund_id": 2668, "nav_date": "2026-11-24", "rows": 2, "same_value": true, "values": [13146.0, 13146.0], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS CONFORT", "FCP ESS CONFORT"]}, {"fund_id": 2669, "nav_date": "2026-11-24", "rows": 2, "same_value": true, "values": [12775.0, 12775.0], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS TRESO PRIVILEGE", "FCP ESS TRESO PRIVILEGE"]}, {"fund_id": 2670, "nav_date": "2026-11-24", "rows": 2, "same_value": true, "values": [12281.0, 12281.0], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS PROMO PME", "FCP ESS PROMO PME"]}, {"fund_id": 2677, "nav_date": "2026-11-27", "rows": 2, "same_value": true, "values": [12921.38, 12921.38], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP HARVEST LIQUIDITÉS", "FCP HARVEST LIQUIDITÉS"]}]
+DRYRUN_DISPOSITION_COUNTS={"BLOCK_SOURCE_DUPLICATE_CONFLICT": 7, "BLOCK_UNMATCHED": 21, "REJECT_QUALITY": 1, "WOULD_INSERT": 4}
+SOURCE_DUPLICATE_KEYS=3
+SOURCE_DUPLICATE_SAME_VALUE_KEYS=0
+SOURCE_DUPLICATE_CONFLICT_KEYS=3
+SOURCE_DUPLICATE_DETAILS=[{"fund_id": 2668, "nav_date": "2026-12-01", "rows": 3, "same_value": false, "values": [13162.0, 12787.0, 13162.0], "sections": ["MENSUELLES", "MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS CONFORT", "FCP ESS CONFORT", "FCP ESS CONFORT"]}, {"fund_id": 2669, "nav_date": "2026-12-01", "rows": 2, "same_value": false, "values": [12291.0, 12787.0], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS TRESO PRIVILEGE", "FCP ESS TRESO PRIVILEGE"]}, {"fund_id": 2670, "nav_date": "2026-12-01", "rows": 2, "same_value": false, "values": [10611.0, 12291.0], "sections": ["MENSUELLES", "TRIMESTRIELLES"], "source_names": ["FCP ESS PROMO PME", "FCP ESS PROMO PME"]}]
 FX_ASOF_METHOD_COUNTS={"USD/XAF_PRIOR": 4}
-FX_ASOF_BY_DATE=[{"nav_date": "2026-11-10", "available": true, "method": "USD/XAF_PRIOR", "source_date": "2026-11-10", "gap_days": 0}, {"nav_date": "2026-11-27", "available": true, "method": "USD/XAF_PRIOR", "source_date": "2026-11-27", "gap_days": 0}, {"nav_date": "2026-12-04", "available": true, "method": "USD/XAF_PRIOR", "source_date": "2026-12-04", "gap_days": 0}]
-DRYRUN_ACTIONABLE_SAMPLE=[{"source_name": "FCP ABD KOMO", "management_company": "ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 9619.73, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2653, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-12-04"}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-10", "current_nav": 13113.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-11-10"}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST TRÉSORERIE", "management_company": "HARVEST ASSET MANAGEMENT ECOBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 14363.16, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2673, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-11-27"}, {"source_name": "FCP MAKEDA HORIZON", "management_company": "MAKEDA ASSET MANAGEMENT UBA CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 12468.96, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2681, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-11-27"}]
-DRYRUN_BLOCKED_SAMPLE=[{"source_name": "FCP AB AVENIR D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1322.27, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "EDC ASSET MANAGEMENT CEMAC ECOBANK CAMEROUN", "management_company": null, "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-03", "current_nav": 1203.83, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST DIVERSIFIE D CAPITALISATION", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB CASH M CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 13403.45, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB INVEST O CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12850.77, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP PERFORMANCE O CAPITALISATION", "management_company": "ORABANK GABON", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12050.15, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP CAP OBLIGATIONS O CAPITALISATION", "management_company": "BGFIBANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12922.71, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB DIVERSIFIE D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11484.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA LIQUIDITES M CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 15183.87, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA PATRIMOINE O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16400.74, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA HORIZON O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT CREDIT DU CONGO", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16051.54, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP CRBC PROSPERITE 0 CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 14521.76, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "ASCA ASSET MANAGEMENT CREDIT DU CONGO 0 DISTRIBUTION", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 12086.61, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "BGFIBANK CAMEROUN", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-10-30", "current_nav": 11621.7, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-27", "current_nav": 15658.39, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 13146.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12775.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 12281.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PREMIUM PERSO", "management_company": "ESS ASSET MANAGEMENT CCA -Bank", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-24", "current_nav": 10593.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-03", "current_nav": 112303.14, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 15658.39, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 12921.38, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_SAME_VALUE", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN O CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 130289.55, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN A CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-20", "current_nav": 145871.37, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP BGFIBank ATLAS", "management_company": "HARVEST ASSET MANAGEMENT BGFIBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-11-27", "current_nav": 124238.18, "quality": "SUSPECT_VARIATION", "match_status": "MATCHED_EXACT", "matched_fund_id": 2672, "confidence": 100.0, "disposition": "REJECT_QUALITY", "existing_value": null, "fx_method": null, "fx_source_date": null}]
+FX_ASOF_BY_DATE=[{"nav_date": "2026-12-04", "available": true, "method": "USD/XAF_PRIOR", "source_date": "2026-12-04", "gap_days": 0}]
+DRYRUN_ACTIONABLE_SAMPLE=[{"source_name": "FCP ABD KOMO", "management_company": "ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 9619.73, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2653, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-12-04"}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 10611.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST LIQUIDITÉS", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 12932.45, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2677, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-12-04"}, {"source_name": "FCP HARVEST TRÉSORERIE", "management_company": "HARVEST ASSET MANAGEMENT ECOBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 14374.71, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2673, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-12-04"}, {"source_name": "FCP MAKEDA HORIZON", "management_company": "MAKEDA ASSET MANAGEMENT UBA CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 12484.14, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2681, "confidence": 100.0, "disposition": "WOULD_INSERT", "existing_value": null, "fx_method": "USD/XAF_PRIOR", "fx_source_date": "2026-12-04"}]
+DRYRUN_BLOCKED_SAMPLE=[{"source_name": "FCP AB AVENIR D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1322.27, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "ECOBANK CAMEROUN", "management_company": null, "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 1204.08, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP HARVEST DIVERSIFIE D CAPITALISATION", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "QUOTIDIENNES", "periodicity": "Journaliere", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB CASH M CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 13403.45, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB INVEST O CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12850.77, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP PERFORMANCE O CAPITALISATION", "management_company": "ORABANK GABON", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12050.15, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP CAP OBLIGATIONS O CAPITALISATION", "management_company": "BGFIBANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 12922.71, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP AB DIVERSIFIE D CAPITALISATION", "management_company": "UBA BANK CAMEROUN", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11484.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA LIQUIDITES M CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 15183.87, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA PATRIMOINE O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16400.74, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ASCA HORIZON O CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT CREDIT DU CONGO", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 16051.54, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP CRBC PROSPERITE 0 CAPITALISATION", "management_company": "ASCA ASSET MANAGEMENT ASCA", "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 14521.76, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "ASCA ASSET MANAGEMENT CREDIT DU CONGO 0 DISTRIBUTION", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-11-27", "current_nav": 12086.61, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "BGFIBANK CAMEROUN", "management_company": null, "section": "HEBDOMADAIRES", "periodicity": "Hebdomadaire", "nav_date": "2026-12-04", "current_nav": 11694.34, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-01", "current_nav": 10611.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "MENSUELLES", "periodicity": "Mensuelle", "nav_date": "2026-12-04", "current_nav": 15670.58, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS CONFORT", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 13162.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2668, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS TRESO PRIVILEGE", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12787.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2669, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PROMO PME", "management_company": "ESS ASSET MANAGEMENT ORABANK GABON", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 12291.0, "quality": "OK", "match_status": "MATCHED_EXACT", "matched_fund_id": 2670, "confidence": 100.0, "disposition": "BLOCK_SOURCE_DUPLICATE_CONFLICT", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP ESS PREMIUM PERSO", "management_company": "ESS ASSET MANAGEMENT CCA -Bank", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-01", "current_nav": 10611.0, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCPHARVEST DIVERSIFIE", "management_company": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 111712.82, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN 0 CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 15670.58, "quality": "OK", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN O CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 130398.43, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "HARVEST ASSET MANAGEMENT AFG BANK CAMEROUN A CAPITALISATION", "management_company": null, "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 150491.28, "quality": "SUSPECT_VARIATION", "match_status": "UNMATCHED", "matched_fund_id": null, "confidence": null, "disposition": "BLOCK_UNMATCHED", "existing_value": null, "fx_method": null, "fx_source_date": null}, {"source_name": "FCP BGFIBank ATLAS", "management_company": "HARVEST ASSET MANAGEMENT BGFIBANK CAMEROUN", "section": "TRIMESTRIELLES", "periodicity": "Trimestrielle", "nav_date": "2026-12-04", "current_nav": 124317.49, "quality": "SUSPECT_VARIATION", "match_status": "MATCHED_EXACT", "matched_fund_id": 2672, "confidence": 100.0, "disposition": "REJECT_QUALITY", "existing_value": null, "fx_method": null, "fx_source_date": null}]
 
 RULE_FX=Exact/prior only: USD/XAF <= nav_date, else USD/EUR <= nav_date derived through fixed EUR/XAF parity. Never future.
 RULE=No alias, fund, staging table, cron or VL is written by this probe.
@@ -3707,7 +3708,7 @@ PYTHON_EXIT_CODE=0
 
 ########## scripts/diag/ondemand/diag_w2_country_panel_contracts.js ##########
 === W2 COUNTRY PANEL CONTRACTS — LIVE GET PROBE ===
-Mesure le 2026-12-06T15:39:51.605Z — GET ONLY
+Mesure le 2026-12-07T19:05:38.261Z — GET ONLY
   name                         path                                   status  content_type      json_top_keys  body_bytes_seen
   ---------------------------  -------------------------------------  ------  ----------------  -------------  ---------------
   getPays                      /api/getPays                           200     application/json  code,data      1189           
@@ -3725,21 +3726,21 @@ VERDICT=W2_COUNTRY_PANEL_CONTRACTS_OBSERVED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w2_country_pipelines.js ##########
 === W2 COUNTRY PIPELINES — LIVE READ-ONLY INVENTORY ===
-Mesure le 2026-12-06T15:39:54.435Z — LECTURE SEULE
+Mesure le 2026-12-07T19:05:41.039Z — LECTURE SEULE
 
 ## A. Canonical fund/VL state by market
   pays     funds  active_funds  vl_rows  latest_vl   vl_30d
   -------  -----  ------------  -------  ----------  ------
   MAROC    654    654           581619   2026-12-03  7224  
-  NIGERIA  340    339           78297    2026-11-13  59    
-  TUNISIE  131    131           316377   2026-12-04  2394  
-  UEMOA    118    111           49076    2026-12-04  571   
+  NIGERIA  340    339           78327    2026-11-20  60    
+  TUNISIE  131    131           316503   2026-12-07  2394  
+  UEMOA    118    111           49076    2026-12-04  551   
   CEMAC    34     34            2134     2024-12-12  0     
 
 ## B. Staging/audit tables
   table                     present  approx_rows
   ------------------------  -------  -----------
-  cmf_import_audit          YES      88         
+  cmf_import_audit          YES      89         
   cmf_extreme_variations    YES      2          
   cmf_new_funds_queue       YES      0          
   brvm_boc_sources          YES      1154       
@@ -3768,15 +3769,15 @@ Mesure le 2026-12-06T15:39:54.435Z — LECTURE SEULE
 ## D. Evidence/artifact directories
   path              present  files
   ----------------  -------  -----
-  data/tunisie_cmf  YES      476  
+  data/tunisie_cmf  YES      480  
   data/brvm_boc     YES      1661 
   data/bvmac_boc    NO       0    
-  sec_ng_downloads  YES      569  
+  sec_ng_downloads  YES      570  
 
 ## E. Source-specific recent audit counts
   surface                    table                     present  rows  
   -------------------------  ------------------------  -------  ------
-  TUNISIA_AUDIT              cmf_import_audit          YES      88    
+  TUNISIA_AUDIT              cmf_import_audit          YES      89    
   UEMOA_SOURCES              brvm_boc_sources          YES      1218  
   UEMOA_RAW                  brvm_boc_navs_raw         YES      126746
   CEMAC_SOURCES              bvmac_boc_sources         NO       -     
@@ -3796,23 +3797,23 @@ VERDICT=W2_COUNTRY_PIPELINES_OBSERVED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w2_p1_source_pilots.js ##########
 === W2 P1 GHANA / KENYA SOURCE PILOTS — TECHNICAL REACHABILITY ===
-Mesure le 2026-12-06T15:39:55.540Z — HTTP GET ONLY / NO WRITE
+Mesure le 2026-12-07T19:05:42.148Z — HTTP GET ONLY / NO WRITE
 IMPLEMENTATION=NODE_CORE_HTTP_ONLY
-{"market":"GHANA","manager":"CAL Asset Management","role":"DAILY_PRICE_HISTORY_CANDIDATE","status":200,"content_type":"text/html","bytes_seen":874611,"elapsed_ms":547,"marker_counts":{"PRICE":4,"GHS":2,"Performance":18},"final_url":"https://calassetmanagement.net/about-us/reports-2/performance-update"}
-{"market":"GHANA","manager":"EDC / Ecobank","role":"DATED_FUND_VALUES_CANDIDATE","status":"ERROR","content_type":"-","bytes_seen":0,"elapsed_ms":1329,"marker_counts":{"fund":0,"GHS":0,"GHC":0},"error":"too many redirects"}
-{"market":"KENYA","manager":"NCBA","role":"DIRECT_DAILY_PRICE_CANDIDATE","status":200,"content_type":"text/html","bytes_seen":362563,"elapsed_ms":3319,"marker_counts":{"Buy Price":1,"Sell Price":1,"daily price":1,"KES":7},"final_url":"https://ncbagroup.com/investment-banking/equity-fund/"}
+{"market":"GHANA","manager":"CAL Asset Management","role":"DAILY_PRICE_HISTORY_CANDIDATE","status":200,"content_type":"text/html","bytes_seen":876070,"elapsed_ms":424,"marker_counts":{"PRICE":4,"GHS":2,"Performance":18},"final_url":"https://calassetmanagement.net/about-us/reports-2/performance-update"}
+{"market":"GHANA","manager":"EDC / Ecobank","role":"DATED_FUND_VALUES_CANDIDATE","status":"ERROR","content_type":"-","bytes_seen":0,"elapsed_ms":1386,"marker_counts":{"fund":0,"GHS":0,"GHC":0},"error":"too many redirects"}
+{"market":"KENYA","manager":"NCBA","role":"DIRECT_DAILY_PRICE_CANDIDATE","status":200,"content_type":"text/html","bytes_seen":362563,"elapsed_ms":2841,"marker_counts":{"Buy Price":1,"Sell Price":1,"daily price":1,"KES":7},"final_url":"https://ncbagroup.com/investment-banking/equity-fund/"}
 REACHABLE_SOURCES=2/3
 RULE=HTTP reachability and markers prove only technical source feasibility, not NAV semantics, licence, identity mapping or permission to import.
 VERDICT=W2_P1_SOURCE_PILOTS_MEASURED_READ_ONLY
 
 ########## scripts/diag/ondemand/diag_w2_runtime_route_drift.js ##########
 === W2 RUNTIME ROUTE DRIFT — READ ONLY ===
-Mesure le 2026-12-06T15:40:00.798Z
+Mesure le 2026-12-07T19:05:46.871Z
 
 ## A. Process vs checkout
   git_head      head_message                                               pm2_script  pm2_cwd  process_started  restart_count  commits_since_process_start
   ------------  ---------------------------------------------------------  ----------  -------  ---------------  -------------  ---------------------------
-  b6a6694ab36b  chore(governance): certify all current Markdown [skip ci]  -           -        -                -              UNKNOWN                    
+  ec0589e6c38f  chore(governance): certify all current Markdown [skip ci]  -           -        -                -              UNKNOWN                    
 
 FIRST_COMMIT_AFTER_PROCESS_START=-
 
