@@ -5,7 +5,7 @@
 > documentation. En cas de contradiction avec un autre .md, c'est ce fichier qui
 > fait foi : les autres decrivent ce qu'on croyait vrai a leur date de redaction.
 
-Derniere verification : **2026-12-16 02:18 UTC**
+Derniere verification : **2026-12-16 17:08 UTC**
 
 ```
 
@@ -28,7 +28,7 @@ Derniere verification : **2026-12-16 02:18 UTC**
 [OK   ] C4.UEMOA     Fraicheur VL UEMOA (budget 6 j)
              derniere VL Mon Dec 14, soit 2 j
 [OK   ] C5           Snapshot production runtime frais (< 6 h)
-             runtime: genere le 2026-12-16T02:00, soit 0.1 h
+             runtime: genere le 2026-12-16T16:00, soit 0.9 h
 [ECHEC] C7           Aucune serie de VL melangeant deux echelles (12 mois)
              [2592] FCP BRIDGE EQUILIBRE (UEMOA/XOF) 5067x [8775.53 .. 44467985] | [1239] NOVA DOLLAR FIXED INCOME FUND (NIGERIA/NGN) 1536x [1.26 .. 1935] | [2809] MYRTLE DOLLAR SHIELD FUND (NIGERIA/USD) 1535x [1.00 .. 1535] | [2766] COMERCIO PARTNERS DOLLAR FUND (NIGERIA/USD) 1526x [1.09 .. 1662] | [2771] CORONATION DOLLAR FUND (NIGERIA/USD) 1502x [1.00 .. 1504] | [2774] MERISTEM DOLLAR FUND (NIGERIA/USD) 1499x [10.65 .. 15963] | [2775] PARTHIAN DOLLAR FIXED INCOME F (NIGERIA/USD) 1488x [1.07 .. 1593] | [2765] CARDINALSTONE DOLLAR FUND (NIGERIA/USD) 1473x [1.22 .. 1799] | [2768] FSL EUROBOND FUND (NIGERIA/NGN) 1464x [1.00 .. 1464] | [2772] GREENWICH FIXED INCOME DOLLAR  (NIGERIA/USD) 1457x [1.05 .. 1523] | [1141] AFRINVEST DOLLAR FUND (NIGERIA/NGN) 1456x [114.47 .. 166674] | [2777] VETIVA USD FIXED INCOME FUND (NIGERIA/USD) 1452x [1.16 .. 1684] | [2856] LEAD DOLLAR FIXED INCOME FUND (NIGERIA/NGN) 1452x [1.15 .. 1670] | [2876] First Asset Dollar Fund (Retai (Nigeria/USD) 1441x [127.49 .. 183695] | [2773] GUARANTY TRUST DOLLAR FUND (NIGERIA/USD) 1436x [100.00 .. 143576]
 [OK   ] C8           Les performances suivent les VL
@@ -62,11 +62,11 @@ Derniere verification : **2026-12-16 02:18 UTC**
 [OK   ] C10.MASI     Fraicheur de l indice MASI
              derniere valeur le Tue Dec 15, soit 1 j (porte par 571056 VL)
 [OK   ] C11.classementfonds Fraicheur de reconstruction de classementfonds
-             3663 lignes (attendu ≈ 3795), dernier recalcul il y a 4 h, fenetre du run : Tue Dec 15 2026 21: → Tue Dec 15 2026 21:
+             3663 lignes (attendu ≈ 3795), dernier recalcul il y a 19 h, fenetre du run : Tue Dec 15 2026 21: → Tue Dec 15 2026 21:
 [ALERTE] C11.classementfonds_eurs Fraicheur de reconstruction de classementfonds_eurs
-             2704 lignes (attendu ≈ 3795), dernier recalcul il y a 4 h, fenetre du run : Tue Dec 15 2026 21: → Tue Dec 15 2026 22: — table incomplete : une purge a reussi la ou les insertions ont echoue.
+             2704 lignes (attendu ≈ 3795), dernier recalcul il y a 18 h, fenetre du run : Tue Dec 15 2026 21: → Tue Dec 15 2026 22: — table incomplete : une purge a reussi la ou les insertions ont echoue.
 [ALERTE] C11.classementfonds_usds Fraicheur de reconstruction de classementfonds_usds
-             2722 lignes (attendu ≈ 3795), dernier recalcul il y a 3 h, fenetre du run : Tue Dec 15 2026 22: → Tue Dec 15 2026 22: — table incomplete : une purge a reussi la ou les insertions ont echoue.
+             2722 lignes (attendu ≈ 3795), dernier recalcul il y a 18 h, fenetre du run : Tue Dec 15 2026 22: → Tue Dec 15 2026 22: — table incomplete : une purge a reussi la ou les insertions ont echoue.
 [OK   ] C12.OBLIGATIONS MAROC Les rangs correspondent aux performances
              300/300 fonds au rang que leur performance stockee leur donne (100.0 %)
 [OK   ] C12.DIVERSIFIE MAROC Les rangs correspondent aux performances
