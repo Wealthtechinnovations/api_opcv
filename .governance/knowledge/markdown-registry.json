@@ -6,7 +6,7 @@
   "repositories": {
     "API": {
       "full_name": "Wealthtechinnovations/api_opcv",
-      "head": "b10901b4c418a158094faea8db28992b1539e186"
+      "head": "5a2d88cf97f772c2f6775020598b87445d72ea0b"
     },
     "FRONTEND": {
       "full_name": "Wealthtechinnovations/front_end_opcvm",
@@ -10413,11 +10413,11 @@
       "repository": "Wealthtechinnovations/api_opcv",
       "repository_role": "API",
       "path": "docs/DIAG_ONDEMAND.md",
-      "git_blob_sha": "c0f3468bf55a3a39f8936d94bfc97916c569c038",
-      "last_validated_sha": "c0f3468bf55a3a39f8936d94bfc97916c569c038",
-      "content_sha256": "6dbc33afa6444d0fa63b3f77dae9c72229fca9e20eb63dbb0bb35b9744f24fc5",
-      "line_count": 3840,
-      "byte_count": 297258,
+      "git_blob_sha": "2d386dc1553273ffbe3d1d65541c61feb56b56e8",
+      "last_validated_sha": "2d386dc1553273ffbe3d1d65541c61feb56b56e8",
+      "content_sha256": "75c1fe896307279a1d35d096079003d27908454bdfb6a40f7fef15099b84d951",
+      "line_count": 3844,
+      "byte_count": 298221,
       "headings": [
         {
           "level": 1,
@@ -10604,11 +10604,11 @@
       "repository": "Wealthtechinnovations/api_opcv",
       "repository_role": "API",
       "path": "docs/ETAT_PRODUCTION_VERIFIE.md",
-      "git_blob_sha": "f1923f5e4d75317a69faf7f96d8c6a4cd8ca4dd0",
-      "last_validated_sha": "f1923f5e4d75317a69faf7f96d8c6a4cd8ca4dd0",
-      "content_sha256": "3916441016c02ae6f9c5fb9bc35329f545e4a33e70f2cfa85a94ca109b41aae0",
+      "git_blob_sha": "200615c243e9d604a84c7a423d68a3794b1c17b4",
+      "last_validated_sha": "200615c243e9d604a84c7a423d68a3794b1c17b4",
+      "content_sha256": "41128db7db10bc099a08160bec1dc303cdb23a571a0c3c18063cf650a9e0a5dc",
       "line_count": 96,
-      "byte_count": 7220,
+      "byte_count": 7219,
       "headings": [
         {
           "level": 1,
